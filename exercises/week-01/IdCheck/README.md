@@ -1,6 +1,6 @@
 # Week 1 · First repeated document ID
 
-**Status** · [First attempt](attempt-01.md) reviewed. The starter is kept open for an independent retry.
+**Status** · [First attempt](attempt-01.md) reviewed. [Second attempt](attempt-02.md) passed all ten Stride tests. The starter remains available for practice.
 
 Read the array from left to right. Ignore null or blank values, trim the rest and compare them with ordinal case-insensitive matching. Return the trimmed spelling of the first repeat you encounter. Return null when there is none.
 

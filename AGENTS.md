@@ -1,1 +1,3 @@
 Keep each new concept, coding attempt, reviewed solution, test and project in a meaningful path. Maintain the README index and note how to reproduce tests. Preserve the learner's attempts in version control. Separate starter examples from learner work. Only record completion after evidence. Keep private reflections, credentials, bank data and employer information out of the repository. For each learning session, link the verified GitHub commit in the corresponding private Stride entry when access is available.
+
+For learner feedback, give a small hint first. Do not include a complete solution unless the learner explicitly requests it.

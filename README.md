@@ -21,6 +21,6 @@ Use synthetic inputs. Exclude employer and client files, secrets, internal URLs 
 | Topic | Material | Status |
 | --- | --- | --- |
 | Roadmap | [28 weeks](roadmap/README.md) | Planned |
-| C# collections and strings | [First duplicate](exercises/week-01/IdCheck/) | First attempt reviewed · independent retry pending |
+| C# collections and strings | [First duplicate](exercises/week-01/IdCheck/) | [Second attempt](exercises/week-01/IdCheck/attempt-02.md) passed 10 cases |
 | Document workflow | [Project brief](projects/document-review/) | Planned |
 | Study journal | [Reference app](projects/stride/) | Coach-built example |
