@@ -13,3 +13,11 @@ dotnet run --project exercises/week-01/IdCheck
 The starter exits with code 2 until the method is implemented. The test harness exits with 0 for success or 1 for any mismatch. Add a sixth example. Save the initial attempt separately from revisions, record complexity and explain the first failing case.
 
 [Related notes](../../../concepts/README.md)
+
+## Warm-up · Trace before coding
+
+```csharp
+string?[] ids = { " D7 ", null, "B2", "  ", "b2", "D7" };
+```
+
+A foreach loop visits the array in order. For each item decide whether to skip it, remember it or stop. After the first two items you remember only D7. Which value will you return, and what have you remembered just before that point?
