@@ -1,0 +1,30 @@
+const challenges=[
+ {title:'First repeated document ID',topic:'Hash set',level:'Easy',method:'string FirstDuplicate(string[] ids)',task:1,
+ prompt:'Read IDs from left to right. Skip nulls, empty strings and whitespace. Trim each remaining ID and compare without regard to case. Return the first repeat as it appears the second time, trimmed and with its original case. Return null if nothing repeats.',
+ hint:'Use a HashSet<string> with StringComparer.OrdinalIgnoreCase. What does Add return for an existing item?',
+ related:['Contains Duplicate','contains-duplicate'],
+ tests:[[["B2","A1","a1","B2"],"a1"],[[" x ",null," X "],"X"],[["1","01","2"],null],[[],null],[[null,"","  "],null],[[" D7 ",null,"B2","  ","b2","D7"],"b2"],[["A","B","a"],"a"],[[null,"","A"," A "],"A"],[["a b","ab"," Ab "],"Ab"],[["7","7"],"7"]]},
+ {title:'Count valid IDs',topic:'Strings',level:'Easy',method:'int CountValid(string[] ids)',task:2,
+ prompt:'Count every nonblank entry in a batch of document IDs. Skip null, empty and whitespace-only values. Repeated IDs count each time they appear.',
+ hint:'A guard clause can skip a row before the counter changes.',related:['Number of Segments in a String','number-of-segments-in-a-string'],
+ tests:[[[null,"A","  ","B"],2],[["X","X"],2],[[],0],[[null],0],[[""," ","\t"],0],[[" a ","0"," 0 "],3],[[" ",null," 1 "],1]]},
+ {title:'Two payments',topic:'Dictionary',level:'Easy',method:'bool HasPair(int[] amounts, int target)',task:8,
+ prompt:'Return true if two distinct positions contain amounts whose sum equals target. A value may appear more than once. Amounts can be negative. Absolute values are at most 100,000.',
+ hint:'For each amount, check whether you have already seen its complement before storing it.',related:['Two Sum','two-sum'],
+ tests:[[[2,7,11,15],9,true],[[3],6,false],[[3,3],6,true],[[],0,false],[[-2,4,5],3,true],[[0,0],0,true],[[1,2,3],7,false],[[5,7,2,9],10,false]]},
+ {title:'Matching labels',topic:'Frequency counts',level:'Easy',method:'bool Match(string a, string b)',task:10,
+ prompt:'Two labels match if they contain the same lowercase English letters with identical counts, in any order. Empty labels are allowed.',
+ hint:'Compare lengths first. Count each letter in one string and subtract occurrences in the other.',related:['Valid Anagram','valid-anagram'],
+ tests:[["evil","vile",true],["aab","abb",false],["","",true],["","z",false],["x","x",true],["abc","ab",false],["abcabc","ccabba",true],["aa","a",false]]},
+ {title:'Balanced brackets',topic:'Stack',level:'Medium',method:'bool Balanced(string text)',task:26,
+ prompt:'A sequence contains only (), [] and {}. Each closing bracket must match the most recent unmatched opening bracket. Return true if the entire sequence is balanced, including the empty sequence.',
+ hint:'Push opening brackets. Before popping, make sure the stack is not empty.',related:['Valid Parentheses','valid-parentheses'],
+ tests:[["([])",true],["([)]",false],["",true],["]",false],["{",false],["[](){}",true],["(({}))",true],["(]",false],["())",false]]},
+ {title:'Longest unique substring',topic:'Sliding window',level:'Medium',method:'int LongestUnique(string text)',task:34,
+ prompt:'Find the length of the longest contiguous substring without repeated characters. The string contains ASCII characters and is case-sensitive. An empty string has length zero.',
+ hint:'Keep a moving left boundary. When a character repeats inside the current window, advance the boundary past its earlier position.',related:['Longest Substring Without Repeating Characters','longest-substring-without-repeating-characters'],
+ tests:[["abcabcbb",3],["abba",2],["",0],["zzzzz",1],["pwwkew",3],["aA ",3],["dvdf",3],["tmmzuxt",5],["a b c",3]]}
+]
+const points=p=>p.level==='Easy'?10:20
+const starter=p=>'public static '+p.method+'\n{\n    // Write your solution here\n    throw new NotImplementedException();\n}'
+

@@ -48,3 +48,43 @@ for(const a of ['log:2','review:3','quick','help','week:28'])actions(a)
 assert.equal((await api('archive',{id:session.id,version:2})).data.archived,session.id)
 assert.equal((await view()).length,4)
 console.log('PASS • session lifecycle, comments, review, agent tools, user isolation, conflicts, dashboard rendering and 168 tasks')
+// Compile service fixtures exercise the judge and journal without sending any learner code.
+const nativeFetch=globalThis.fetch
+const trial={index:0,source:'public static string FirstDuplicate(string[] ids){ return null; }',submit:false,consent:true}
+let calls=0,fail=false
+globalThis.fetch=async (url,options)=>{
+ calls++
+ const req=JSON.parse(options.body)
+ assert.equal(url,'https://wandbox.org/api/compile.json')
+ assert.equal(req.save,false)
+ assert.ok(!req.code.includes('Tired'))
+ const n=(req.code.match(/Print\(\d+/g)||[]).length
+ const out=['a1','X',null,null,null,'b2','a','A','Ab','7'].slice(0,n)
+ if(fail)out[1]=null
+ return Response.json({status:'0',program_output:out.map((v,i)=>'__case__'+i+':'+(v===null?'~':btoa(v))).join('\n')+'\n'})
+}
+assert.ok((await api('judge',{...trial,consent:false})).error)
+assert.equal(calls,0)
+assert.equal((await api('judge',trial)).data.results.length,3)
+assert.equal((await view()).length,4)
+trial.submit=true
+fail=true
+assert.equal((await api('judge',trial)).data.record.practice.passed,9)
+fail=false
+for(let n=0;n<2;n++)assert.ok((await api('judge',trial)).data.record.practice.accepted)
+globalThis.fetch=nativeFetch
+assert.equal((await view('B')).length,2)
+const doc={addEventListener(){},querySelectorAll(){return []},querySelector(key){return this[key]??={value:'',style:{},innerHTML:''}}}
+runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
+data=testData;stats();assert.equal(practiceStats().score,10)
+tab=5
+for(problem=0;problem<6;problem++){
+ render()
+ assert.ok(root.innerHTML.includes('id="solution"'))
+ assert.ok(root.innerHTML.includes(challenges[problem].title))
+ assert.ok(root.innerHTML.includes('Run'))
+ assert.ok(root.innerHTML.includes('Submit'))
+ assert.ok(buildProgram(challenges[problem],starter(challenges[problem]),challenges[problem].tests).includes('public static void Main()'))
+}
+`,{...sandbox,document:doc,testData:await view()})
+console.log('PASS • consent, case results, draft vs submission, score deduplication, 6 editors')

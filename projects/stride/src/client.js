@@ -20,7 +20,7 @@ const local=(d=new Date())=>new Date(+d-d.getTimezoneOffset()*60000).toISOString
 const date=(d,year=false)=>new Date(d.length===10?d+'T12:00':d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:year?'numeric':undefined})
 const duration=m=>m<60?m+'m':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'')
 const days=['Mon','Tue','Wed','Thu','Sat','Sun'],mins=[60,60,60,60,120,90]
-const names=['Overview','Roadmap','Study log','Insights','Comments'],icons=['grid','map','book','chart','chat']
+const names=['Overview','Roadmap','Study log','Insights','Comments','Practice'],icons=['grid','map','book','chart','chat','code']
 const phases=['Programming foundations','C# and React essentials','Full-stack integration','Data and permissions','Reliable workflows','Shipping and design','Interview preparation']
 const weekOf=t=>Math.ceil(t/6),idx=t=>(t-1)%6
 const task=t=>plan[weekOf(t)-1].tasks[idx(t)]
@@ -54,10 +54,12 @@ async function load(initial=false){
  catch(e){if(!loaded)root.innerHTML=`<h2>Couldn’t load your journal</h2><p>${esc(e.message)}</p>${btn('retry','Retry','btn')}`;else notify(e.message)}
 }
 function render(){
+ document.body?.classList?.toggle('coding',tab===5)
  $('#rail').innerHTML=`<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6945dc"/><g fill="#fff" transform="skewX(-15)"><rect x="11" y="19" width="5" height="9" rx="2"/><rect x="19" y="13" width="5" height="15" rx="2"/><rect x="27" y="7" width="5" height="21" rx="2"/></g></svg>Stride</div>
- <nav>${names.map((s,i)=>btn('tab:'+i,s,i===tab?'active':'',icons[i])).join('')}</nav>
+ <nav>${[0,5,1,2,3,4].map(i=>btn('tab:'+i,names[i],i===tab?'active':'',icons[i])).join('')}</nav>
  <div class="bottom"><button class="side" data-do="backup" aria-label="Export journal">${icon('download')}Export journal</button><button class="side" data-do="help" aria-label="Help and coaching">${icon('info')}How it works</button>
  <div class="private row"><span class="avatar">${icon('lock')}</span><div><strong>Private journal</strong><small>Full-stack prep</small></div></div></div>`
+ if(tab===5){root.innerHTML=practiceView();paintEditor();return}
  root.innerHTML=`<div class="top between"><div><h1>${names[tab]}</h1><p>${[new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}),'28 weeks · 168 sessions · 7 phases','Your study attempts, reviews and planning history','Based on your recorded study sessions','Your reflections and coaching replies'][tab]}</p></div>${btn('log:'+Math.min(next,168),'Log session','btn','add')}</div>`+[overview,roadmap,logs,insights,commentPage][tab]()
 }
 function lines(w,full=false){
@@ -122,7 +124,7 @@ function showTask(t){
 ["", "  ", null] → null
 [] → null
 ["1", "01", "2"] → null</pre><p>Allow 10 minutes for setup, 25 to code, 15 to test and 10 to explain your reasoning. Log partial progress even if you get stuck.</p>`:''}
- ${refs(w)}<div class="sub">${btn('log:'+t,'Log attempt','btn','add')}</div>${attempts(t).map(r=>logRow(r)).join('')}</div>`)
+ ${refs(w)}${practiceLink(t)}<div class="sub">${btn('log:'+t,'Log attempt','btn','add')}</div>${attempts(t).map(r=>logRow(r)).join('')}</div>`)
 }
 function log(t,r={}){
  const choices=[[0,'Additional practice'],...Array.from({length:168},(_,i)=>[i+1,'W'+weekOf(i+1)+' · '+days[idx(i+1)]+' · '+short(i+1)])]
@@ -142,7 +144,7 @@ function entry(id){
  openBox(r.title||'Week '+r.week+' review',`<div class="details">
  <div class="inline">${badge(r.status||'Planning')}<small>${date(r.date,true)} · ${r.author}${s?' · '+duration(r.minutes)+(r.confidence?' · Confidence '+r.confidence+'/5':''):''}</small></div>
  ${s&&r.task?`<p>${btn('task:'+r.task,'Week '+weekOf(r.task)+' · '+days[idx(r.task)]+' task','link')}</p>`:''}
- <p class="note">${esc(r.detail)}</p>${r.github?'<p><a href="'+esc(r.github)+'" target="_blank" rel="noopener">View code on GitHub</a></p>':''}${info('Blockers',r.blocker)}${info('Next step',r.next)}
+ <p class="note">${esc(r.detail)}</p>${r.github?'<p><a href="'+esc(r.github)+'" target="_blank" rel="noopener">View code on GitHub</a></p>':''}${r.practice?'<details><summary>Submitted C# code</summary><pre>'+esc(r.practice.source)+'</pre></details>':''}${info('Blockers',r.blocker)}${info('Next step',r.next)}
  <div class="inline">${s?btn('edit:'+id,'Edit','link','pen')+btn('archive:'+id,'Archive','danger'):rv?btn('review:'+r.week,'Edit review','link'):''}</div>
  <h3 class="sub">Comments (${thread(id).length})</h3><p class="small">Share how you feel or what you need. Ask in chat when you want me to read the thread and respond.</p>
  ${thread(id).reverse().map(c=>`<div class="thread ${c.author==='Coach'?'coach':''}"><div class="between"><small><b>${c.author}</b> · ${date(c.created,true)}</small>${c.author==='You'?btn('editComment:'+c.id,'Edit','link'):''}</div><div class="note">${esc(c.detail)}</div></div>`).join('')}
@@ -150,9 +152,10 @@ function entry(id){
 }
 function actions(action){
  const [op,id]=action.split(':'),n=Number(id),r=find(id)
+ if(op==='lab')return labAction(id)
  if(op==='close'){modal.close();return}
  if(op==='retry')return load(true)
- if(op==='tab'||op==='week'){tab=op==='week'?1:n;if(op==='week')week=n;render();window.scrollTo(0,0);$('nav .active')?.scrollIntoView({block:'nearest',inline:'nearest'});return}
+ if(op==='tab'||op==='week'){if(typeof history!=='undefined')history.replaceState(null,'',n===5&&op==='tab'?'#practice':'#home');tab=op==='week'?1:n;if(op==='week')week=n;render();window.scrollTo(0,0);$('nav .active')?.scrollIntoView({block:'nearest',inline:'nearest'});return}
  if(op==='log')return log(n)
  if(op==='edit')return log(r.task,r)
  if(op==='task')return showTask(n)
@@ -194,5 +197,6 @@ document.addEventListener('submit',async e=>{
   else{entry(saved.parent||saved.id);if(saved.parent)modal.scrollTop=modal.scrollHeight}
  }catch(err){$('#modal .error').textContent=err.message;submitter.disabled=false;modal.scrollTop=modal.scrollHeight}
 })
-window.addEventListener('focus',()=>{if(loaded&&!modal.open&&document.activeElement?.tagName!=='INPUT')load()})
+window.addEventListener('focus',()=>{if(tab!==5&&loaded&&!modal.open&&document.activeElement?.tagName!=='INPUT')load()})
+if(window.location?.hash==='#practice')tab=5
 load(true)

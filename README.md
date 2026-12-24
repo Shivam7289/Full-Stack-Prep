@@ -8,7 +8,7 @@ A 28-week learning program in C#, ASP.NET Core, PostgreSQL, TypeScript and React
 - [First exercise](exercises/week-01/IdCheck/README.md) includes a C# harness and five example cases.
 - [Concept notes](concepts/README.md) collect definitions, examples, trade-offs and mistakes.
 - [Document review queue](projects/document-review/README.md) is the main portfolio project.
-- [Stride](projects/stride/README.md) is a reference implementation of the study journal, separate from the learner's work.
+- [Stride](projects/stride/README.md) is a reference implementation of the study journal and C# practice workspace, separate from the learner's work.
 
 ## Working agreement
 

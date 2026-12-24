@@ -21,6 +21,19 @@ async function run(db,user,op,a,coach){
  const unpack=r=>r&&({...JSON.parse(r.body),version:r.version,updated:r.updated})
  const get=async id=>unpack(await sql('SELECT * FROM journal WHERE owner=? AND id=?',id).first())
  const now=new Date().toISOString()
+ if(op==='judge'&&!coach){
+  const result=await judge(a)
+  if(!a.submit)return result
+  const p=challenges[a.index],passed=result.results?.filter(t=>t.ok).length||0
+  const id=crypto.randomUUID()
+  const record={kind:'session',id,created:now,updated:now,version:1,author:'You',date:now.slice(0,10),
+   title:p.title+' · C# submission',detail:result.error||passed+' / '+p.tests.length+' tests passed.',
+   task:0,minutes:0,confidence:0,status:result.accepted?'Completed':'In progress',github:'',
+   blocker:'',next:result.accepted?'Explain the time and space complexity.':'Review the first failing case and try again.',
+   practice:{index:a.index,source:a.source,accepted:!!result.accepted,passed,total:p.tests.length}}
+  await sql('INSERT INTO journal VALUES(?,?,?,?,?,?,?)',id,record.kind,'',JSON.stringify(record),1,now).run()
+  return {...result,record}
+ }
  if(op==='read_study_journal'){
   const rows=(await sql('SELECT * FROM journal WHERE owner=? ORDER BY updated DESC').all()).results
   if(!rows.some(r=>r.id==='profile')||!rows.some(r=>r.id==='roadmap')){
@@ -69,6 +82,7 @@ async function run(db,user,op,a,coach){
   need(['Completed','In progress','Blocked'].includes(x.status),'Invalid status.')
   need(/^\d{4}-\d\d-\d\d$/.test(x.date)&&new Date(x.date+'T12:00:00Z').toISOString().startsWith(x.date),'Check the date.')
   Object.assign(r,{kind:'session',task,title:text(x.title,180),date:x.date,status:x.status,minutes:x.minutes,confidence:x.confidence||0,detail:text(x.detail),blocker:text(x.blocker,3000),next:text(x.next,3000)})
+  if(prev?.practice)r.practice=prev.practice
   r.github=text(x.github,1000)
   if(r.github)need(new URL(r.github).origin==='https://github.com','Enter a valid HTTPS GitHub link.')
   need(r.title&&r.detail,'Include a title and details.')

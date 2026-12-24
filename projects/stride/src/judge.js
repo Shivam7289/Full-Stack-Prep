@@ -1,0 +1,54 @@
+function literal(v,type){
+ if(Array.isArray(v))return 'new '+type+' {'+v.map(x=>JSON.stringify(x)).join(',')+'}'
+ return JSON.stringify(v)
+}
+function buildProgram(p,source,tests){
+ const name=p.method.split(' ')[1].split('(')[0],type=p.method.split('(')[1].split(' ')[0]
+ return `#nullable disable
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Text;
+public class Solution {
+#line 1 "Editor"
+${source}
+#line default
+}
+public class Runner {
+ static void Print(int index,object value) {
+  string ans=value==null?"~":Convert.ToBase64String(Encoding.UTF8.GetBytes(value.ToString()));
+  Console.WriteLine("\\n__case__"+index+":"+ans);
+ }
+ public static void Main(){
+${tests.map((args,i)=>'  Print('+i+', Solution.'+name+'('+args.slice(0,-1).map(x=>literal(x,type)).join(',')+'));').join('\n')}
+ }
+}`.replace('#nullable disable\n','')
+}
+async function judge(a){
+ const p=challenges[a.index]
+ need(Number.isInteger(a.index)&&p&&a.consent===true,'Confirm compiler access before running.')
+ const source=text(a.source,12000)
+ need(source,'Enter your C# method.')
+ const tests=a.submit?p.tests:p.tests.slice(0,3)
+ const code=buildProgram(p,source,tests)
+ let r
+ try{
+  const res=await fetch('https://wandbox.org/api/compile.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({compiler:'mono-6.12.0.199',code,save:false}),signal:AbortSignal.timeout(25000)})
+  if(!res.ok)throw Error()
+  r=await res.json()
+ }catch{throw Error('Compiler unavailable. Your draft is saved in this browser if local storage is enabled. Retry or download the C# test program.')}
+ const error=String(r.compiler_error||r.program_error||r.signal||r.compiler_output||'').slice(0,2000)
+ if(String(r.status)!=='0')return {error:error||'Execution failed or timed out. Check the method signature and loop conditions.'}
+ const output=String(r.program_output||'')
+ const values=new Map()
+ for(const match of output.matchAll(/^__case__(\d+):([A-Za-z0-9+/=~]*)\r?$/gm)){
+  const v=match[2]
+  values.set(+match[1],v==='~'?null:new TextDecoder().decode(Uint8Array.from(atob(v),c=>c.charCodeAt(0))))
+ }
+ need(values.size===tests.length,'The program did not finish all tests. Check for early program exit.')
+ const results=tests.map((args,i)=>{
+  const expected=args.at(-1),v=values.get(i),actual=typeof expected==='boolean'?v==='True':typeof expected==='number'?Number(v):v
+  return {args:args.slice(0,-1),expected,actual:typeof actual==='string'?actual.slice(0,200):actual,ok:actual===expected}
+ })
+ return {results,output:output.replace(/^__case__.*$/gm,'').trim().slice(0,1200),accepted:results.every(x=>x.ok)}
+}

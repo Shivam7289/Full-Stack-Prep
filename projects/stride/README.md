@@ -19,3 +19,11 @@ Open http://127.0.0.1:4173 while the local demo runs. The preview uses a fixed t
 - src/server.js validates actions, checks record versions and exposes coaching operations.
 - drizzle/0000_journal.sql defines the primary key and storage columns.
 - scripts/test.mjs verifies the core flows using a temporary in-memory database.
+
+## Practice workspace
+
+Open the Practice tab for six original C# challenges. Each editor accepts a complete public static method. Use Mono-compatible C# syntax without nullable reference annotations. The editor keeps local drafts. Run checks three examples. Submit stores an attempt in the journal and tests the full set. The first accepted submission per problem earns 10 or 20 personal practice points.
+
+The editor asks for consent before sending source and test scaffolding to the external Wandbox compiler. Use only non-sensitive practice code. The site's server never compiles submitted programs locally. Download generates a C# console program for use without the remote service.
+
+The automated tests simulate compiler responses, including failed cases, and check that running examples does not write a submission. This is a personal practice tool. Official platform ratings are maintained by the platforms that host rated contests.
