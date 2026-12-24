@@ -27,3 +27,9 @@ Open the Practice tab for six original C# challenges. Each editor accepts a comp
 The editor asks for consent before sending source and test scaffolding to the external Wandbox compiler. Use only non-sensitive practice code. The site's server never compiles submitted programs locally. Download generates a C# console program for use without the remote service.
 
 The automated tests simulate compiler responses, including failed cases, and check that running examples does not write a submission. This is a personal practice tool. Official platform ratings are maintained by the platforms that host rated contests.
+
+## Hints and editor controls
+
+Quick hints use compiler diagnostics, the earliest failed example and simple checks for possible improvements. Expand the next hint only when needed. Passing tests show a reflection prompt. Longer feedback belongs in each submission's private comment thread. The practice review queue exposes only submissions without a coach reply. The reference repository has no connection to the hosted journal or its schedules.
+
+Focus mode expands the editor. Escape leaves it when typing. Use Ctrl or Command with Enter to run examples and add Shift to submit. Tab indents selected lines and Shift with Tab removes indentation. Font size and drafts are saved locally if browser storage is enabled. The test script checks the editor input helpers, hints for every case and isolation of the review queue.

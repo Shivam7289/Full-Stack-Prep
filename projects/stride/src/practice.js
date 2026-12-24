@@ -21,18 +21,19 @@ function practiceView(){
  <label class="choose">Problem<select id="choose">${challenges.map((q,i)=>`<option value="${i}" ${i===problem?'selected':''}>${solved.has(i)?'✓ ':''}${i+1}. ${esc(q.title)}</option>`).join('')}</select></label>
  <div class="inline"><span class="state ${p.level==='Easy'?'green':'yellow'}">${p.level}</span><span class="state">${p.topic}</span><small>${solved.has(problem)?'Solved':'+'+points(p)+' pts'}</small></div>
  <h2>${esc(p.title)}</h2><p>${esc(p.prompt)}</p>
- <h3>Examples</h3>${p.tests.slice(0,2).map(test=>`<div class="example"><div>Input</div><code>${esc(test.slice(0,-1).map(x=>JSON.stringify(x)).join(', '))}</code><div>Output</div><code>${esc(JSON.stringify(test.at(-1)))}</code></div>`).join('')}
+ <div class="coachbox" id="coaching">${coachHistory(problem)}</div><h3>Examples</h3>${p.tests.slice(0,2).map(test=>`<div class="example"><div>Input</div><code>${esc(test.slice(0,-1).map(x=>JSON.stringify(x)).join(', '))}</code><div>Output</div><code>${esc(JSON.stringify(test.at(-1)))}</code></div>`).join('')}
  <details><summary>Show hint</summary><p>${esc(p.hint)}</p></details>
  <details><summary>Submissions (${attempts.length})</summary>${attempts.length?attempts.map(r=>`<div class="between history">${btn('entry:'+r.id,date(r.created)+' · '+r.practice.passed+'/'+r.practice.total,'link')}${btn('lab:load'+r.id,'Restore')}</div>`).join(''):'<p>Submit your first attempt to save it here.</p>'}</details>
  <div class="sub"><h3>Practice on LeetCode</h3><a target="_blank" rel="noopener noreferrer" href="https://leetcode.com/problems/${p.related[1]}/">${esc(p.related[0])}</a><p class="small">Related exercise. For an official contest rating, enter a rated <a href="https://leetcode.com/contest/" target="_blank" rel="noopener noreferrer">LeetCode contest</a>.</p></div>
  </section>
  <div class="codingpane"><section class="editor">
  <div class="between edithead"><b>${icon('code')} C# · Mono 6.12</b><div class="inline">${btn('lab:download','Download','','download')}${btn('lab:reset','Reset')}</div></div>
+ <div class="edittools between"><span id="position">Ln 1, Col 1</span><div class="inline">${btn('lab:smaller','A−')}<span id="fontValue">15px</span>${btn('lab:larger','A+')}${btn('lab:focus',focusMode?'Exit focus':'Focus mode')}${btn('lab:keys','Shortcuts')}</div></div>
  <div class="codearea"><div id="numbers" aria-hidden="true"></div><div class="source"><pre id="paint" aria-hidden="true"></pre><textarea spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off" maxlength="12000" id="solution" aria-label="C# method">${esc(readDraft(problem))}</textarea></div></div>
  <div class="between editfoot"><small id="draft">Method only · Standard imports included</small><div class="inline">${btn('lab:run','Run','btn secondary','play')}${btn('lab:submit','Submit','btn','check')}</div></div>
  </section>
  <small class="runtime">Mono accepts <code>string[]</code> with null entries. Omit nullable reference annotations such as <code>string?</code> here. Run checks 3 examples. Submit checks all ${p.tests.length} cases and saves your code privately in Stride.</small>
- <section class="results panel" id="resultsLab" aria-live="polite">${reports[problem]||previewTests(p)}</section>
+ <div id="activeCoach"></div><section class="results panel" id="resultsLab" aria-live="polite">${reports[problem]||previewTests(p)}</section>
  </div></div>`
 }
 function previewTests(p){
@@ -50,13 +51,10 @@ function paintEditor(){
  e.oninput=()=>{
   drafts[problem]=e.value
   try{localStorage.setItem('stride-cs-'+problem,e.value);$('#draft').textContent='Draft saved on this device'}catch{$('#draft').textContent='Draft in memory only'}
-  if(reports[problem]){delete reports[problem];$('#resultsLab').innerHTML=previewTests(challenges[problem])}
+  if(reports[problem]){const visibleHint=$('#resultsLab .feedback');if(visibleHint){$('#activeCoach').innerHTML=visibleHint.outerHTML;$('#activeCoach button')?.remove()}delete reports[problem];$('#resultsLab').innerHTML=previewTests(challenges[problem])}
   paint()
  }
- e.onkeydown=ev=>{
-  if(ev.key==='Tab'&&!ev.shiftKey){ev.preventDefault();e.setRangeText('    ',e.selectionStart,e.selectionEnd,'end');e.oninput()}
-  if((ev.ctrlKey||ev.metaKey)&&ev.key==='Enter'){ev.preventDefault();labAction('run')}
- }
+ attachHelpers(e);syncSize()
  $('#choose').onchange=ev=>labAction('pick'+ev.target.value)
  paint()
  busyLab()
@@ -69,16 +67,30 @@ function busyLab(){
 }
 function labReport(r,submit){
  const log=r.record?`<div class="inline sub">${btn('entry:'+r.record.id,'Open log and comment','link','chat')}</div>`:''
- if(r.error)return `<h2>Compiler or runtime error</h2><pre>${esc(r.error)}</pre>${log}`
+ if(r.error)return `<h2>Compiler or runtime error</h2>${hintPanel(r.feedback,true)}<pre>${esc(r.error)}</pre>${log}`
  const passed=r.results.filter(x=>x.ok).length
  return `<div class="between"><h2 class="${r.accepted?'good':'danger'}">${r.accepted?submit?'Accepted':'Examples passed':'Review failed cases'}</h2><b>${passed} / ${r.results.length}</b></div>
- ${r.results.map((t,i)=>`<details ${t.ok?'':'open'}><summary class="${t.ok?'good':'danger'}">Case ${i+1} · ${t.ok?'Passed':'Failed'}</summary><div class="example"><div>Input</div><code>${esc(t.args.map(x=>JSON.stringify(x)).join(', '))}</code><div>Expected</div><code>${esc(JSON.stringify(t.expected))}</code><div>Actual</div><code>${esc(JSON.stringify(t.actual))}</code></div></details>`).join('')}
+ ${hintPanel(r.feedback,true)}
+ ${r.results.map((t,i)=>`<details ${i===r.results.findIndex(x=>!x.ok)?'open':''}><summary class="${t.ok?'good':'danger'}">Case ${i+1} · ${t.ok?'Passed':'Failed'}</summary><div class="example"><div>Input</div><code>${esc(t.args.map(x=>JSON.stringify(x)).join(', '))}</code><div>Expected</div><code>${esc(JSON.stringify(t.expected))}</code><div>Actual</div><code>${esc(JSON.stringify(t.actual))}</code></div></details>`).join('')}
  ${r.output?'<pre>'+esc(r.output)+'</pre>':''}${log}`
 }
 async function labAction(id){
  if(checking)return
  if(id.startsWith('pick')){
   problem=Number(id.slice(4));if(modal.open)modal.close();actions('tab:5');return
+ }
+ if(id==='refresh')return refreshCoaching()
+ if(id==='keys')return openBox('Editor shortcuts','<p>Ctrl or ⌘ + Enter runs examples. Add Shift to submit.</p><p class="sub">Tab indents. Shift + Tab removes indentation. Use Escape to leave focus mode.</p><p class="sub">Brackets and quotes close automatically. Press Enter inside braces to indent a new line.</p>')
+ if(id.startsWith('jump'))return jumpToLine(Number(id.slice(4)))
+ if(id==='focus'){
+  focusMode=!focusMode;syncSize()
+  $('[data-do="lab:focus"]').textContent=focusMode?'Exit focus':'Focus mode'
+  $('#solution').focus({preventScroll:true});$('.editor').scrollIntoView({block:'start'});return
+ }
+ if(id==='larger'||id==='smaller'){
+  scale=Math.max(12,Math.min(22,scale+(id==='larger'?1:-1)));syncSize()
+  try{localStorage.setItem('stride-font',String(scale))}catch{}
+  $('#solution').onscroll();return
  }
  if(id==='score')return openBox('Stride points','<p>Earn 10 points for each easy problem and 20 for each medium problem the first time you pass every test. Repeated submissions earn no extra points. Archiving all accepted attempts removes those points.</p><p class="sub">This is a personal practice score. Only the platform running a rated contest can change your official rating.</p><p class="sub">Submissions are recorded as additional practice. Complete your roadmap task separately when you have also reviewed the lesson.</p>')
  const e=$('#solution'),i=problem,p=challenges[i]
@@ -94,7 +106,8 @@ async function labAction(id){
  if(id.startsWith('allow')){modal.close();consented=true;id=id.slice(5)}
  if(!consented)return openBox('Run C# with Wandbox?',`<p>Run and Submit send your method and the test program to <a href="https://wandbox.org/" target="_blank" rel="noopener noreferrer">Wandbox</a>, a third-party compiler. Sharing is disabled in the compiler request. Leave out confidential code and personal data.</p><p class="sub">Submit also saves your code and test result in your private Stride journal. Nothing is published to GitHub from this editor.</p><div class="inline sub">${btn('lab:allow'+id,'Allow for this tab','btn')}${btn('close','Cancel','btn secondary')}</div>`)
  const submit=id==='submit'
- checking=true;busyLab()
+ const savedView={x:e.scrollLeft,y:e.scrollTop,start:e.selectionStart,end:e.selectionEnd}
+ checking=true;busyLab();$('#activeCoach').innerHTML=''
  $('#resultsLab').innerHTML='<h2>Running tests…</h2><p>Compiling with Mono. This can take a few seconds.</p>'
  const before=practiceStats().score
  try{
@@ -103,5 +116,20 @@ async function labAction(id){
   reports[i]=labReport(r,submit)
   if(practiceStats().score>before)notify('Solved! +'+points(p)+' Stride points')
  }catch(err){reports[i]='<h2>Run unavailable</h2><p class="error">'+esc(err.message)+'</p>'}
- finally{checking=false;if(tab===5){render();$('#resultsLab').scrollIntoView({block:'nearest'})}}
+ finally{
+  checking=false
+  if(tab===5){
+   if(submit){
+    render()
+    const box=$('#solution')
+    box.setSelectionRange(savedView.start,savedView.end)
+    box.scrollTop=savedView.y;box.scrollLeft=savedView.x;box.onscroll()
+   }else{
+    busyLab()
+    $('#resultsLab').innerHTML=reports[i]
+   }
+   const result=$('#resultsLab')
+   if(result.getBoundingClientRect().top>window.innerHeight-190)result.scrollIntoView({block:'start'})
+  }
+ }
 }

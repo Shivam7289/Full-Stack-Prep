@@ -12,7 +12,7 @@ const view=async user=>(await api('read_study_journal',{},user)).data
 const mcp=async(name,args)=>{const r=await call({id:2,jsonrpc:'2.0',method:'tools/call',params:{name,arguments:args}},'A','/mcp');assert.ok(!r.result.isError,r.result.content[0].text);return JSON.parse(r.result.content[0].text)}
 assert.equal((await view()).length,2)
 assert.equal((await view()).length,2)
-assert.equal((await call({id:1,method:'tools/list'},'A','/mcp')).result.tools.length,5)
+assert.equal((await call({id:1,method:'tools/list'},'A','/mcp')).result.tools.length,6)
 assert.ok((await api('read_study_journal',{},'')).error)
 const record={task:1,date:'2026-12-25',detail:'<test> attempt',minutes:42,confidence:4,status:'In progress',title:'Test'}
 const session=(await api('log_study_session',record)).data
@@ -88,3 +88,33 @@ for(problem=0;problem<6;problem++){
 }
 `,{...sandbox,document:doc,testData:await view()})
 console.log('PASS • consent, case results, draft vs submission, score deduplication, 6 editors')
+const pending=await mcp('pending_practice_reviews',{})
+assert.equal(pending.length,3)
+const wrong=pending.find(p=>!p.practice.accepted)
+assert.equal(wrong.practice.firstFailure.expected,'X')
+assert.match(wrong.practice.feedback.title,/Case 2/)
+await mcp('add_study_comment',{parent:wrong.id,detail:'Which occurrence should determine the casing?'})
+assert.equal((await mcp('pending_practice_reviews',{})).length,2)
+assert.equal((await call({method:'tools/call',params:{name:'pending_practice_reviews',arguments:{}}},'B','/mcp')).result.content[0].text,'[]')
+runInNewContext(readFileSync('src/challenges.js','utf8')+readFileSync('src/feedback.js','utf8')+`
+assert.equal(feedbackFor(0,'ids[i] = ids[i].Trim();',{accepted:true}).line,1)
+assert.equal(feedbackFor(0,'s.add(t)',{error:'CS1061'}).line,1)
+assert.equal(feedbackFor(0,'var set=new HashSet<string>;',{error:'CS1525'}).title,'Object creation')
+assert.equal(feedbackFor(1,'text.Trim()',{error:'NullReferenceException'}).line,1)
+for(const [i,p] of challenges.entries()){
+ for(const [j,test] of p.tests.entries()){
+  const results=p.tests.map((r,k)=>({ok:k!==j,expected:r.at(-1),actual:null}))
+  const f=feedbackFor(i,'',{results})
+  assert.ok(f.title.includes('Case '+(j+1)));assert.ok(f.hint)
+ }
+}
+`,{assert})
+runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
+const field={value:'',selectionStart:0,selectionEnd:0,setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b},setRangeText(x){this.value=this.value.slice(0,this.selectionStart)+x+this.value.slice(this.selectionEnd)},oninput(){}}
+const key=k=>editKey({key:k,preventDefault(){}},field)
+key('{');assert.equal(field.value,'{}');assert.equal(field.selectionStart,1)
+key('Enter');assert.equal(field.value,'{\\n    \\n}');assert.equal(field.selectionStart,6)
+key('Tab');assert.equal(field.selectionStart,10)
+assert.ok(!hintPanel({title:'test',hint:'<script>',follow:'more'}).includes('<script>'))
+`,{...sandbox,document:doc})
+console.log('PASS • all 51 hint mappings, editor input, error guidance and private coach queue')
