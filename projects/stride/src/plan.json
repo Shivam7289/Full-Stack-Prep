@@ -1,0 +1,690 @@
+[
+ {
+  "name": "Code from a blank file",
+  "tasks": [
+   "Complete the Day 1 duplicate-ID exercise. Note where you first needed help.",
+   "Write a loop that counts valid IDs. Trace an empty list and repeated values by hand.",
+   "Practise arrays and strings. Reverse a string, then count each character without sorting.",
+   "Split normalization and counting into methods. Debug one wrong result with a breakpoint.",
+   "Create a Git repo. Commit a console app that reports valid, blank and repeated IDs from a sample list.",
+   "Rebuild the duplicate finder without notes. Explain how you handle whitespace and case."
+  ],
+  "goal": "Pass all five Day 1 examples and describe each line. If syntax slows you down, repeat the exercise with email aliases.",
+  "links": [
+   [
+    ".NET 10 SDK",
+    "https://dotnet.microsoft.com/en-us/download/dotnet/10.0"
+   ],
+   [
+    "First C# program",
+    "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1/"
+   ],
+   [
+    "C# guide",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/"
+   ]
+  ]
+ },
+ {
+  "name": "Collections and complexity",
+  "tasks": [
+   "Compare List, Dictionary and HashSet. Predict lookup cost and how each handles repeats.",
+   "Solve Two Sum first with nested loops, then with a dictionary. Test two equal values.",
+   "Use TryGetValue to group document counts by type. Decide how to represent unknown types.",
+   "Solve Valid Anagram and test unequal lengths. Explain time and extra space.",
+   "Read a synthetic JSON batch with System.Text.Json. Return counts per type and a separate list of bad rows.",
+   "Re-solve Two Sum and explain why you check before inserting. Compare both solutions on paper."
+  ],
+  "goal": "Process a new input without a tutorial. Explain why hash lookups are usually fast and what extra memory they cost.",
+  "links": [
+   [
+    "C# guide",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/"
+   ],
+   [
+    "MIT algorithms",
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+   ]
+  ]
+ },
+ {
+  "name": "JavaScript and the browser",
+  "tasks": [
+   "Use a browser console to compare let, const, strict equality, null and undefined with C# equivalents.",
+   "Rewrite the duplicate-ID exercise in JavaScript. Compare Set with Map and practise array iteration.",
+   "Build a semantic HTML page with a labelled input, a button and an empty list. Inspect the DOM.",
+   "Practise map, filter and reduce on a batch of records. Explain which operations create new arrays.",
+   "Wire the form to a submit handler. Add one list item per valid ID using textContent and show a clear inline error.",
+   "Trace a click through event handling and rendering. Explain scope and show a closure that remembers a count."
+  ],
+  "goal": "Enter fictional IDs using only the keyboard. Repeated IDs produce feedback and do not create a second row.",
+  "links": [
+   [
+    "JavaScript",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+   ],
+   [
+    "HTML",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+   ],
+   [
+    "Node.js",
+    "https://nodejs.org/en/download"
+   ]
+  ]
+ },
+ {
+  "name": "CSS, TypeScript and promises",
+  "tasks": [
+   "Use the box model, Flexbox and Grid to make the list readable on a phone and a laptop.",
+   "Install a current Node LTS release. Enable TypeScript strict mode and type a document and its possible statuses.",
+   "Model success and failure as a discriminated union. Narrow it safely without using any.",
+   "Predict the order of a synchronous log, a resolved promise and a timer. Practise async, await and try/catch.",
+   "Turn a mocked JSON response into a typed list. Validate unknown input at runtime and implement a retry button.",
+   "Do a short mock on character counts in C#. Explain what TypeScript can and cannot check once the page runs."
+  ],
+  "goal": "Show loading, success and error states. Deliberately pass malformed JSON and handle it without crashing the page.",
+  "links": [
+   [
+    "CSS",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+   ],
+   [
+    "TypeScript handbook",
+    "https://www.typescriptlang.org/docs/handbook/intro.html"
+   ],
+   [
+    "Promises",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+   ]
+  ]
+ },
+ {
+  "name": "Model business rules in C#",
+  "tasks": [
+   "Draw allowed status changes. Model one document with a class, an enum and a private status setter.",
+   "Solve Valid Parentheses with a stack. Trace the first mismatch and an unfinished sequence.",
+   "Compare a class with a record. Make a small immutable input record and validate required fields.",
+   "Practise two pointers with Valid Palindrome. State what stays true as the pointers move.",
+   "Add Submit, RequestReview and Decide operations. Create xUnit tests for valid and forbidden transitions.",
+   "Explain one guard clause and write a new failing test before repairing the code."
+  ],
+  "goal": "A decision cannot happen twice. Demonstrate the failure with a test and explain why callers cannot set status directly.",
+  "links": [
+   [
+    "C# guide",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/"
+   ],
+   [
+    "xUnit tests",
+    "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-csharp-with-xunit"
+   ]
+  ]
+ },
+ {
+  "name": "Debug, test and refactor",
+  "tasks": [
+   "Handle missing files and invalid JSON separately. Decide which errors a user can fix.",
+   "Solve Best Time to Buy and Sell Stock. Explain why one running minimum suffices.",
+   "Compare a LINQ query with a loop. Inspect deferred execution by changing the source before enumeration.",
+   "Practise sliding windows with Longest Substring Without Repeating Characters. Trace abba.",
+   "Finish the batch tool. Add a README, example input, expected output and a regression test for a bug you found.",
+   "Run a 35-minute mock on an unfamiliar array task. Explain your plan before typing and review the recording."
+  ],
+  "goal": "From a clean checkout, run the tool and tests. Add a rejected-row count in 30 minutes without copying a solution.",
+  "links": [
+   [
+    "C# guide",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/"
+   ],
+   [
+    "xUnit tests",
+    "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-csharp-with-xunit"
+   ]
+  ]
+ },
+ {
+  "name": "React components and state",
+  "tasks": [
+   "Create a Vite React TypeScript project. Split a mock-up into a form, a list and a status badge.",
+   "Render typed props and stable keys. Reorder two rows and explain why an array index can be a poor key.",
+   "Build a controlled form with useState. Compare updating an object in place with creating a new one.",
+   "Solve Move Zeroes in C#. Explain the invariant and test an array with no zeros.",
+   "Connect the form to a local list. Lift shared state to the nearest common parent and derive visible counts.",
+   "Rebuild a filterable list in 30 minutes. Explain what triggers a render and how state differs from a local variable."
+  ],
+  "goal": "A new submission appears once. Counts stay correct when filtering, clearing the filter and sorting.",
+  "links": [
+   [
+    "React Learn",
+    "https://react.dev/learn"
+   ],
+   [
+    "Vite",
+    "https://vite.dev/guide/"
+   ]
+  ]
+ },
+ {
+  "name": "Routes and asynchronous UI",
+  "tasks": [
+   "Add list, submission and detail routes. Handle a missing record and a direct visit to a detail URL.",
+   "Write a small async client over a local JSON fixture. Check response.ok and distinguish empty data from errors.",
+   "Fetch on a selected ID change. Cancel or ignore stale responses on cleanup and test rapid navigation.",
+   "Solve First Bad Version as a binary search over a mock predicate. Draw the remaining search range.",
+   "Add loading, error, retry, empty and success views. Keep filter text in the URL so a refresh preserves it.",
+   "Record a two-minute UI demo. Compare a derived value, an event handler and an effect using your code."
+  ],
+  "goal": "A slower response for record A cannot overwrite record B. Browser back and refresh both restore a usable screen.",
+  "links": [
+   [
+    "React Router",
+    "https://reactrouter.com/start/declarative/installation"
+   ],
+   [
+    "Fetch API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   ],
+   [
+    "Effects in React",
+    "https://react.dev/learn/you-might-not-need-an-effect"
+   ]
+  ]
+ },
+ {
+  "name": "SQL and relational modelling",
+  "tasks": [
+   "Install PostgreSQL locally or use a container. Create tables for documents, users and review decisions.",
+   "Practise SELECT, WHERE, ORDER BY and LIMIT. Add a stable tie-breaker for equal timestamps.",
+   "Add primary keys, foreign keys and a uniqueness constraint. Try a deliberately invalid insert.",
+   "Solve Binary Search. Trace absent values, a singleton and both boundaries.",
+   "Seed fictional data. Use INNER JOIN and LEFT JOIN to find unreviewed documents and users with no decisions.",
+   "Write three queries without notes. Explain why putting a condition in WHERE can hide unmatched rows."
+  ],
+  "goal": "Show that the database rejects an orphan decision. Return every document once even when it has multiple events.",
+  "links": [
+   [
+    "SQLBolt",
+    "https://sqlbolt.com/"
+   ],
+   [
+    "PostgreSQL tutorial",
+    "https://www.postgresql.org/docs/current/tutorial.html"
+   ]
+  ]
+ },
+ {
+  "name": "HTTP and your first API",
+  "tasks": [
+   "Trace DNS, TCP, TLS and HTTP for an HTTPS request over TCP. Inspect a real request in developer tools.",
+   "Solve Reverse Linked List. Draw the references before each update and test a one-node list.",
+   "Create an ASP.NET Core Minimal API. Return a document by ID from memory and handle an unknown ID.",
+   "Compare GET, POST, PUT and PATCH. Predict the effect of repeating each request in your own design.",
+   "Add create, get and list endpoints. Validate input and save sample HTTP requests with expected status codes.",
+   "Demonstrate a 201 with a resource location, a 400 for invalid input and a 404 for a missing ID."
+  ],
+  "goal": "Make three requests from a terminal. Trace one through routing, validation, business logic and response serialization.",
+  "links": [
+   [
+    "Minimal API tutorial",
+    "https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0"
+   ],
+   [
+    "HTTP overview",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+   ]
+  ]
+ },
+ {
+  "name": "Persistence and integration tests",
+  "tasks": [
+   "Sketch the lifetime of a request. Explain scoped, transient and singleton dependencies using your API.",
+   "Solve Linked List Cycle with slow and fast pointers. State why they eventually meet.",
+   "Use Npgsql with a matching EF Core major version. Inspect a migration in a fresh test database separate from the SQL lab.",
+   "Compare a projection with loading full objects. Look for repeated database queries in development logs.",
+   "Replace in-memory storage. Add stable pagination and an integration test that creates, reads and lists a record.",
+   "Restart the app and verify persistence. Give a five-minute demo and repeat a weak coding problem."
+  ],
+  "goal": "A clean test database can be built from migrations. One automated test reaches the API and verifies persisted data.",
+  "links": [
+   [
+    "EF Core basics",
+    "https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app"
+   ],
+   [
+    "PostgreSQL provider",
+    "https://www.npgsql.org/efcore/"
+   ],
+   [
+    "Integration tests",
+    "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+   ]
+  ]
+ },
+ {
+  "name": "Connect React to the API",
+  "tasks": [
+   "Write a shared example of a successful response and a validation error. Align JSON names, types and status values.",
+   "Replace the fixture client with real create and detail calls. Prefer a dev proxy or restrict CORS to the local UI origin.",
+   "Validate submissions on both sides. Preserve input after errors and prevent double clicks while a request is pending.",
+   "Take a 35-minute C# mock on a new array or dictionary problem. Explain the trade-off and test boundaries.",
+   "Run the browser-to-database flow. Save a short demo and a résumé draft. Use spare time on a simple SQL join.",
+   "Use the first application checklist. If ready, apply to matching early-career roles. If blocked, retest one weakness next week."
+  ],
+  "goal": "Create a record, refresh, find it again and explain each layer. Show a failed submission and recover without losing input.",
+  "links": [
+   [
+    "Fetch API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   ],
+   [
+    "CORS",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+   ],
+   [
+    "Integration tests",
+    "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+   ]
+  ]
+ },
+ {
+  "name": "Transactions and indexes",
+  "tasks": [
+   "Use GROUP BY, HAVING and COUNT to produce a backlog report. Check NULL handling.",
+   "Solve Merge Sorted Array using two pointers. Test one empty input and repeated values.",
+   "Use ROW_NUMBER to select each document’s most recent event. Resolve timestamp ties by event ID.",
+   "Explore BEGIN, COMMIT and ROLLBACK. Model a failure between a status update and an audit insert.",
+   "Generate 10,000 fictional rows. Compare EXPLAIN ANALYZE for a filtered, ordered query before and after an index.",
+   "Explain index write costs. Redo one join and one earlier coding problem from memory."
+  ],
+  "goal": "Prove rollback leaves both tables unchanged. Save actual query plans and explain the result even if the index was unused.",
+  "links": [
+   [
+    "PostgreSQL tutorial",
+    "https://www.postgresql.org/docs/current/tutorial.html"
+   ],
+   [
+    "CSES practice",
+    "https://cses.fi/problemset/"
+   ]
+  ]
+ },
+ {
+  "name": "React forms and automated tests",
+  "tasks": [
+   "Separate editable form data from server results. Decide when to show validation and how to restore focus.",
+   "Write Vitest cases for status labels, blank input and an invalid transition. Check both success and failure.",
+   "Use React Testing Library to find controls by accessible role and label. Simulate a submission with user-event.",
+   "Solve Valid Palindrome again without notes. Add a test for an input consisting only of punctuation.",
+   "Build a review form with a required rejection reason. Mock the network and test a rejected request followed by a retry.",
+   "Navigate by keyboard at 200% zoom. Fix a focus or contrast issue and document the before and after."
+  ],
+  "goal": "A test catches a missing error message. A user can submit and retry entirely by keyboard.",
+  "links": [
+   [
+    "Vitest",
+    "https://vitest.dev/guide/"
+   ],
+   [
+    "Accessibility",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+   ],
+   [
+    "React Learn",
+    "https://react.dev/learn"
+   ]
+  ]
+ },
+ {
+  "name": "Access control and privacy",
+  "tasks": [
+   "Write an access matrix for a submitter, a different submitter and a reviewer. Specify who can see each record.",
+   "Solve Maximum Depth of Binary Tree. Trace the base case and relate depth to call-stack space.",
+   "Use framework authentication with local test identities. Explain authentication, roles and resource ownership.",
+   "Practise breadth-first traversal with Binary Tree Level Order Traversal. Track the queue size by level.",
+   "Add a reviewer decision endpoint and enforce resource policies. Test anonymous, wrong-owner and permitted access.",
+   "Review logs and error responses for sensitive information. Explain 401, 403 and when to hide resource existence."
+  ],
+  "goal": "Tests prove changing an ID cannot expose someone else’s record. Keep development-only identities out of deployment.",
+  "links": [
+   [
+    "Authorization",
+    "https://learn.microsoft.com/en-us/aspnet/core/security/authorization/introduction?view=aspnetcore-10.0"
+   ],
+   [
+    "Integration tests",
+    "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+   ]
+  ]
+ },
+ {
+  "name": "Sessions, permissions and UI",
+  "tasks": [
+   "Compare cookie and bearer authentication. Draw a same-origin request and where the server checks user identity.",
+   "Use a framework-managed test login or local Identity accounts. Fetch the current user without exposing credentials.",
+   "Render role-appropriate navigation. Distinguish logged out, forbidden and expired session states in the UI.",
+   "Solve Number of Islands with DFS or BFS. Mark visited cells and test disconnected groups.",
+   "Wire the review form to the API. With cookie sessions enable antiforgery protection for writes and test invalid submissions.",
+   "Use Playwright to rehearse login, review and logout locally. Confirm private data is cleared on user change."
+  ],
+  "goal": "Hiding a button is only a UI choice. Demonstrate a direct unauthorized request is denied and a valid user succeeds.",
+  "links": [
+   [
+    "Antiforgery",
+    "https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0"
+   ],
+   [
+    "Authorization",
+    "https://learn.microsoft.com/en-us/aspnet/core/security/authorization/introduction?view=aspnetcore-10.0"
+   ],
+   [
+    "Playwright",
+    "https://playwright.dev/docs/intro"
+   ]
+  ]
+ },
+ {
+  "name": "Asynchronous work and retries",
+  "tasks": [
+   "Contrast a process, thread and task. Trace an awaited database call and the effect of blocking on its result.",
+   "Solve Invert Binary Tree. Then find the minimum depth of a tree with one missing child.",
+   "Add a fake classifier with a configurable delay, cancellation and deterministic output. Use invented metadata.",
+   "Draw a queue timeline for success, timeout and retry. Identify which failures are temporary.",
+   "Run a hosted worker that claims pending rows. Record attempts, cap retries and send exhausted cases to review.",
+   "Demonstrate cancellation and one transient failure. Explain when a worker could abandon an in-progress job."
+  ],
+  "goal": "Submission returns before classification finishes. Show a failed job reaches a visible state after a bounded number of tries.",
+  "links": [
+   [
+    "C# async",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/"
+   ],
+   [
+    "Hosted services",
+    "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-10.0"
+   ]
+  ]
+ },
+ {
+  "name": "Live status and resilient UI",
+  "tasks": [
+   "Draw the transitions for pending, processing, needs review and failed. Define which actions each screen offers.",
+   "Implement a useReducer state machine for one complex view. Keep transient input separate from fetched results.",
+   "Poll for updates, stop on a terminal state and clean up on navigation. Compare polling with server-sent events.",
+   "Solve Course Schedule with indegrees. Explain what a cycle means for a workflow of dependent jobs.",
+   "Show pending progress, a retryable error and final results. Use fake timers to test that polling stops.",
+   "Force slow and out-of-order responses. Explain stale closures, dependencies and when a custom hook helps."
+  ],
+  "goal": "No requests continue after leaving the page. A failed update is visible and can be retried safely.",
+  "links": [
+   [
+    "Effects in React",
+    "https://react.dev/learn/you-might-not-need-an-effect"
+   ],
+   [
+    "Fetch API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   ],
+   [
+    "Vitest",
+    "https://vitest.dev/guide/"
+   ]
+  ]
+ },
+ {
+  "name": "Concurrency and duplicate delivery",
+  "tasks": [
+   "Write down what should happen when a client retries after losing the response. Define an idempotency key.",
+   "Solve Kth Largest Element in an Array using a bounded heap. Explain the cost when k is small.",
+   "Make client keys unique per user. Return the original result on identical retries and reject changed payloads.",
+   "Compare locks, optimistic concurrency and unique constraints. Draw two reviewers reading the same version.",
+   "Protect decisions with a concurrency token and a transaction. Test simultaneous decisions and duplicate submissions.",
+   "Simulate an interrupted worker. Design a safe way to recover expired claims. Keep a test for duplicate delivery."
+  ],
+  "goal": "Two competing reviews produce one final decision and one matching audit event. Explain how the losing request is handled.",
+  "links": [
+   [
+    "EF concurrency",
+    "https://learn.microsoft.com/en-us/ef/core/saving/concurrency"
+   ],
+   [
+    "Cloud design patterns",
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+   ]
+  ]
+ },
+ {
+  "name": "Two reviewers, one decision",
+  "tasks": [
+   "Open a document in two sessions. Write down what the second reviewer should see after a conflicting update.",
+   "Carry a version field through the form. On a conflict, reload current data and explain what changed.",
+   "Compare optimistic and confirmed updates. Keep the decision pending until the API confirms it.",
+   "Solve Top K Frequent Elements with a dictionary and heap. Give time and space bounds.",
+   "Add a keyboard-accessible history view. Script a two-session Playwright test that exercises a stale decision.",
+   "Run a 40-minute React mock. Build a searchable list with an error state and explain state ownership."
+  ],
+  "goal": "The losing reviewer can recover without a silent overwrite. Both sessions eventually show the same recorded decision.",
+  "links": [
+   [
+    "Playwright",
+    "https://playwright.dev/docs/intro"
+   ],
+   [
+    "Accessibility",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+   ],
+   [
+    "Effects in React",
+    "https://react.dev/learn/you-might-not-need-an-effect"
+   ]
+  ]
+ },
+ {
+  "name": "Ship a reproducible build",
+  "tasks": [
+   "Trace image, container, port, network and volume. Write down where database records survive a restart.",
+   "Build the React assets and serve them from the same origin as the API. Check refresh on nested routes.",
+   "Write a multi-stage Dockerfile. Keep secrets and development logins out of the image and repository.",
+   "Solve Search in Rotated Sorted Array. Explain how you know which half is sorted.",
+   "Use Compose for the app and database. Add a CI workflow that builds both projects and runs unit tests.",
+   "Run from a clean folder. Break one test to verify CI, then fix it. Sketch an optional Azure deployment and rollback."
+  ],
+  "goal": "One documented path starts the stack with local test data. Show green CI and explain a previous failure.",
+  "links": [
+   [
+    "Docker",
+    "https://docs.docker.com/get-started/"
+   ],
+   [
+    ".NET CI",
+    "https://docs.github.com/en/actions/tutorials/build-and-test-code/net"
+   ],
+   [
+    "Azure deployment",
+    "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore"
+   ]
+  ]
+ },
+ {
+  "name": "Measure and fix a slowdown",
+  "tasks": [
+   "Measure a slow list view on a fixed dataset. Record request count, payload size and browser timings.",
+   "Use React Profiler to find expensive renders. Compare server pagination with rendering every row at once.",
+   "Add request IDs, structured logs and timing. Trace a slow call to a query or client-side render.",
+   "Solve Longest Increasing Subsequence with a simple dynamic program. State the recurrence and base case.",
+   "Improve one bottleneck and repeat the same workload. Compare median and p95 over repeated requests and note limitations.",
+   "Show a before-and-after recording. Explain why caching, memoization or an index might have made things worse."
+  ],
+  "goal": "Provide reproducible measurements and one evidence-based decision. A documented neutral result is acceptable.",
+  "links": [
+   [
+    "React Profiler",
+    "https://react.dev/reference/react/Profiler"
+   ],
+   [
+    "Web performance",
+    "https://web.dev/learn/performance"
+   ],
+   [
+    "OpenTelemetry",
+    "https://opentelemetry.io/docs/languages/dotnet/"
+   ]
+  ]
+ },
+ {
+  "name": "System design and reliability",
+  "tasks": [
+   "Clarify users, traffic, document size and retention. Estimate average requests per second and a plausible peak.",
+   "Draw browser, API, database and worker boundaries. Explain when object storage would help with real files.",
+   "Study processes, memory, scheduling and deadlocks. Connect one concept to blocked workers or shared state.",
+   "Solve Coin Change using dynamic programming. Test an unreachable total and an amount of zero.",
+   "Design for a tenfold traffic increase. Discuss backpressure, queue depth, caching, rate limits and recovery from worker loss.",
+   "Give a 30-minute design talk. Answer what happens when the database is unavailable after a user clicks Submit."
+  ],
+  "goal": "Start with a simple system and name the measurement that would justify each proposed change.",
+  "links": [
+   [
+    "Cloud design patterns",
+    "https://learn.microsoft.com/en-us/azure/architecture/patterns/"
+   ],
+   [
+    "OSTEP",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+   ],
+   [
+    "Hosted services",
+    "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-10.0"
+   ]
+  ]
+ },
+ {
+  "name": "Evaluate an AI feature",
+  "tasks": [
+   "Define a narrow classification task on invented text. Establish a keyword baseline and reserve unseen examples.",
+   "Create 30 labelled fictional examples, including ambiguous cases. Split development and evaluation data before tuning.",
+   "Define a typed result, an unknown class and a human review path. Treat all generated fields as untrusted.",
+   "Solve Subsets by backtracking. Draw the decision tree for three values and explain the output size.",
+   "Build a small React review panel comparing expected and predicted categories. Use a mock provider or approved local model.",
+   "Compare errors, review rate and latency. Label simulated results clearly. Review the application and mock-interview checklist."
+  ],
+  "goal": "Explain one wrong prediction, how a reviewer corrects it and when you would keep the simpler rule. No paid API is needed.",
+  "links": [
+   [
+    "Responsible AI use",
+    "https://docs.github.com/en/copilot/responsible-use"
+   ],
+   [
+    "React Learn",
+    "https://react.dev/learn"
+   ]
+  ]
+ },
+ {
+  "name": "Timed coding and debugging",
+  "tasks": [
+   "Review mistakes by cause. Select two weak patterns and choose fresh problems before opening any solutions.",
+   "Run a 45-minute mock on prefix sums or sliding windows. Spend the final minutes on complexity and edge cases.",
+   "Debug a seeded regression across the UI and API. Preserve a failing test and explain the root cause aloud.",
+   "Practise recursive traversal and a graph variation. Compare recursive space with an explicit queue or stack.",
+   "Run two 40-minute mocks with a break. Use one unfamiliar tree or graph task and one mixed array problem.",
+   "Grade the recordings. Repeat the lowest scoring step and schedule a new variation in seven days."
+  ],
+  "goal": "You can clarify, propose a baseline, improve it, code and test aloud. Record every hint needed and its cause.",
+  "links": [
+   [
+    "CSES practice",
+    "https://cses.fi/problemset/"
+   ],
+   [
+    "MIT algorithms",
+    "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+   ],
+   [
+    "C# guide",
+    "https://learn.microsoft.com/en-us/dotnet/csharp/"
+   ]
+  ]
+ },
+ {
+  "name": "Full-stack interview rehearsal",
+  "tasks": [
+   "Implement a debounced search field with loading, cancellation and empty states in 45 minutes.",
+   "Implement an API filter with validation, stable pagination and one test in 45 minutes.",
+   "Write a SQL query for the oldest pending item per owner. Explain an appropriate index and a tie-breaker.",
+   "Solve Meeting Rooms II or an equivalent interval allocation problem. Compare a heap with a sorted event sweep.",
+   "Add a priority field end to end on a branch. Cover database migration, validation, TypeScript, UI and regression tests.",
+   "Explain your change to a reviewer. Describe deployment order, compatibility with old rows and how to revert it."
+  ],
+  "goal": "Deliver the change within the weekend block or document the bottleneck and repeat a smaller variant.",
+  "links": [
+   [
+    "React Learn",
+    "https://react.dev/learn"
+   ],
+   [
+    "Minimal API tutorial",
+    "https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0"
+   ],
+   [
+    "PostgreSQL tutorial",
+    "https://www.postgresql.org/docs/current/tutorial.html"
+   ]
+  ]
+ },
+ {
+  "name": "Target-company practice",
+  "tasks": [
+   "Select two real vacancies. Check location, experience, coding languages and team-specific requirements.",
+   "Run a mock in the expected format. If language support is unclear, ask the recruiter before changing languages.",
+   "Practise four experience stories. Separate what you decided from what the wider team delivered.",
+   "Give a 30-minute design answer for a different product such as a support ticket queue. Name one failure mode.",
+   "Simulate a coding round and a stack-specific round. Take a break between them and ask for written feedback.",
+   "Tailor résumé evidence to each vacancy. Apply or request a relevant referral when the readiness checks are met."
+  ],
+  "goal": "For each role, show one matching project, one credible work story and a plan for the biggest remaining gap.",
+  "links": [
+   [
+    "Google hiring",
+    "https://www.google.com/about/careers/applications/how-we-hire/"
+   ],
+   [
+    "Amazon SDE topics",
+    "https://amazon.jobs/content/en/how-we-hire/software-development-topics"
+   ],
+   [
+    "Meta careers",
+    "https://www.metacareers.com/"
+   ],
+   [
+    "Apple teams",
+    "https://www.apple.com/careers/us/work-at-apple.html"
+   ]
+  ]
+ },
+ {
+  "name": "Interview loop and next decisions",
+  "tasks": [
+   "Review recent applications by stage. Decide whether targeting, résumé, coding or communication needs attention.",
+   "Solve a fresh interview task. After the timer, implement the smallest improvement suggested by your review.",
+   "Practise a live walkthrough from a React event through the API to a database commit and back.",
+   "Prepare questions about onboarding, ownership, reviews, on-call expectations and work-life balance.",
+   "Run a final loop with one coding exercise, one design discussion and two behavioural questions. Record separate scores.",
+   "Plan the next two weeks from evidence. Compare offer components only if an offer exists. Keep applying while interviewing."
+  ],
+  "goal": "You have a repeatable application and review routine. Repeat weak areas in short cycles until you have an acceptable offer.",
+  "links": [
+   [
+    "Google hiring",
+    "https://www.google.com/about/careers/applications/how-we-hire/"
+   ],
+   [
+    "Amazon hiring",
+    "https://www.amazon.jobs/content/en/how-we-hire"
+   ],
+   [
+    "Leadership Principles",
+    "https://www.amazon.jobs/content/en/our-workplace/leadership-principles"
+   ]
+  ]
+ }
+]

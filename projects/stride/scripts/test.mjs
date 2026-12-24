@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict'
+import {DatabaseSync} from 'node:sqlite'
+import {readFileSync} from 'node:fs'
+import app from '../dist/server/index.js'
+import {runInNewContext} from 'node:vm'
+const db=new DatabaseSync(':memory:')
+db.exec(readFileSync('drizzle/0000_journal.sql','utf8'))
+const DB={prepare:q=>({bind:(...args)=>{const st=db.prepare(q);return{first:()=>st.get(...args),all:()=>({results:st.all(...args)}),run:()=>({meta:st.run(...args)})}}}),batch:qs=>qs.map(q=>q.run())}
+const call=async(body,user='A',path='/api')=>(await app.fetch(new Request('https://example.org'+path,{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':user},body:JSON.stringify(body)}),{DB})).json()
+const api=(op,args,user)=>call({op,args},user)
+const view=async user=>(await api('read_study_journal',{},user)).data
+const mcp=async(name,args)=>{const r=await call({id:2,jsonrpc:'2.0',method:'tools/call',params:{name,arguments:args}},'A','/mcp');assert.ok(!r.result.isError,r.result.content[0].text);return JSON.parse(r.result.content[0].text)}
+assert.equal((await view()).length,2)
+assert.equal((await view()).length,2)
+assert.equal((await call({id:1,method:'tools/list'},'A','/mcp')).result.tools.length,5)
+assert.ok((await api('read_study_journal',{},'')).error)
+const record={task:1,date:'2026-12-25',detail:'<test> attempt',minutes:42,confidence:4,status:'In progress',title:'Test'}
+const session=(await api('log_study_session',record)).data
+assert.ok(session.id)
+const com=(await api('add_study_comment',{parent:session.id,detail:'Tired'})).data
+assert.equal(com.author,'You')
+const state=await mcp('read_study_journal',{week:1})
+assert.ok(state.records.some(c=>c.detail==='Tired'))
+assert.equal(state.nextTask,1)
+const reply=await mcp('add_study_comment',{parent:session.id,detail:'Try a short session'})
+assert.equal(reply.author,'Coach')
+const edit=await mcp('update_study_record',{id:session.id,status:'Completed',version:1})
+assert.equal(edit.version,2)
+assert.ok((await api('update_study_record',{id:session.id,version:1})).error)
+assert.equal((await view('B')).length,2)
+assert.ok((await api('add_study_comment',{parent:session.id,detail:'test'},'B')).error)
+assert.ok((await mcp('log_study_session',{...record,status:'Completed'})).id)
+assert.equal((await mcp('read_study_journal',{})).done.length,1)
+assert.equal((await mcp('record_week_review',{week:1,version:0,status:'Passed',detail:'tests'})).status,'Passed')
+assert.equal((await view()).length,7)
+const html=await (await app.fetch(new Request('https://example.org/'),{})).text()
+const client=html.split('<script>')[1].split('</script>')[0]
+const elem={addEventListener(){},showModal(){},close(){},scrollIntoView(){},innerHTML:''}
+const sandbox={document:{querySelector:()=>elem,addEventListener(){}},window:{addEventListener(){},scrollTo(){}},testData:await view(),assert}
+runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
+data=testData;stats()
+assert.equal(next,2);assert.equal(minutes,84);assert.equal(done.size,1)
+for(tab=0;tab<5;tab++){render();assert.ok(root.innerHTML.length>250);assert.ok(!root.innerHTML.includes('<test>'))}
+for(let t=1;t<=168;t++){showTask(t);assert.ok(short(t).length<=180)}
+for(const r of entries)entry(r.id)
+for(const a of ['log:2','review:3','quick','help','week:28'])actions(a)
+`,sandbox)
+assert.equal((await api('archive',{id:session.id,version:2})).data.archived,session.id)
+assert.equal((await view()).length,4)
+console.log('PASS • session lifecycle, comments, review, agent tools, user isolation, conflicts, dashboard rendering and 168 tasks')
