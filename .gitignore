@@ -1,0 +1,15 @@
+.env*
+!.env.example
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.vs/
+*.sqlite*
+*.db
+*.pem
+*.key
+*.user
+*.log
+stride-*.json
+.DS_Store
