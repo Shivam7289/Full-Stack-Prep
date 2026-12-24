@@ -33,3 +33,9 @@ The automated tests simulate compiler responses, including failed cases, and che
 Quick hints use compiler diagnostics, the earliest failed example and simple checks for possible improvements. Expand the next hint only when needed. Passing tests show a reflection prompt. Longer feedback belongs in each submission's private comment thread. The practice review queue exposes only submissions without a coach reply. The reference repository has no connection to the hosted journal or its schedules.
 
 Focus mode expands the editor. Escape leaves it when typing. Use Ctrl or Command with Enter to run examples and add Shift to submit. Tab indents selected lines and Shift with Tab removes indentation. Font size and drafts are saved locally if browser storage is enabled. The test script checks the editor input helpers, hints for every case and isolation of the review queue.
+
+## Optional AI hints
+
+With a server-side OPENAI_API_KEY binding, enable AI hint on Submit for a brief observation and a guiding question. The browser never receives the credential. Run skips the model. The server requests GPT-5.4 nano with reasoning disabled, storage disabled and a 100-token output limit. Requests include the task, up to 3,000 characters of practice code and the first failure or diagnostic. API charges may apply. Each user has up to 20 attempts per day, resetting at midnight in India.
+
+Stride checks the reply format and rejects common code patterns. This filter cannot guarantee that a model will never reveal an answer. Missing credentials, failed requests and rejected replies leave the submission in the review queue. The local tests simulate both external services and require no credentials.

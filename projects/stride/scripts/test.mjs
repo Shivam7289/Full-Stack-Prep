@@ -6,7 +6,8 @@ import {runInNewContext} from 'node:vm'
 const db=new DatabaseSync(':memory:')
 db.exec(readFileSync('drizzle/0000_journal.sql','utf8'))
 const DB={prepare:q=>({bind:(...args)=>{const st=db.prepare(q);return{first:()=>st.get(...args),all:()=>({results:st.all(...args)}),run:()=>({meta:st.run(...args)})}}}),batch:qs=>qs.map(q=>q.run())}
-const call=async(body,user='A',path='/api')=>(await app.fetch(new Request('https://example.org'+path,{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':user},body:JSON.stringify(body)}),{DB})).json()
+let testKey
+const call=async(body,user='A',path='/api')=>(await app.fetch(new Request('https://example.org'+path,{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':user},body:JSON.stringify(body)}),{DB,OPENAI_API_KEY:testKey})).json()
 const api=(op,args,user)=>call({op,args},user)
 const view=async user=>(await api('read_study_journal',{},user)).data
 const mcp=async(name,args)=>{const r=await call({id:2,jsonrpc:'2.0',method:'tools/call',params:{name,arguments:args}},'A','/mcp');assert.ok(!r.result.isError,r.result.content[0].text);return JSON.parse(r.result.content[0].text)}
@@ -72,6 +73,7 @@ fail=true
 assert.equal((await api('judge',trial)).data.record.practice.passed,9)
 fail=false
 for(let n=0;n<2;n++)assert.ok((await api('judge',trial)).data.record.practice.accepted)
+const compilerFixture=globalThis.fetch
 globalThis.fetch=nativeFetch
 assert.equal((await view('B')).length,2)
 const doc={addEventListener(){},querySelectorAll(){return []},querySelector(key){return this[key]??={value:'',style:{},innerHTML:''}}}
@@ -118,3 +120,34 @@ key('Tab');assert.equal(field.selectionStart,10)
 assert.ok(!hintPanel({title:'test',hint:'<script>',follow:'more'}).includes('<script>'))
 `,{...sandbox,document:doc})
 console.log('PASS • all 51 hint mappings, editor input, error guidance and private coach queue')
+const submitAI=(args={})=>api('judge',{...trial,submit:true,aiReview:true,...args},'C').then(r=>r.data)
+let requests=0,answer='Your method changes the original array. What will the caller see after this method runs?'
+globalThis.fetch=async(url,opts)=>{
+ if(url!=='https://api.openai.com/v1/responses')return compilerFixture(url,opts)
+ requests++
+ const body=JSON.parse(opts.body)
+ assert.equal(body.store,false)
+ assert.equal(body.model,'gpt-5.4-nano')
+ assert.equal(body.reasoning.effort,'none')
+ assert.ok(!opts.body.includes('Tired')&&!opts.body.includes(testKey))
+ if(!answer)return Response.json({error:{type:'insufficient_quota'}},{status:429})
+ return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:answer}]}]})
+}
+assert.match((await submitAI()).notice,/configured/)
+testKey='fixture-only'
+await submitAI({submit:false})
+await submitAI({aiReview:false})
+assert.equal(requests,0)
+const good=await submitAI()
+assert.ok(good.comment.detail.includes(answer))
+assert.ok((await view('C')).some(c=>c.parent===good.record.id&&c.author==='Coach'))
+answer='Use this method. What about return null;?'
+assert.ok((await submitAI()).notice)
+answer=null
+assert.match((await submitAI()).notice,/credit exhausted/)
+for(let i=3;i<20;i++)await submitAI()
+assert.match((await submitAI()).notice,/limit/)
+assert.equal(requests,20)
+assert.ok(!html.includes('OPENAI_API_KEY'))
+globalThis.fetch=nativeFetch
+console.log('PASS • opt-in, private AI comments, code rejection, quota fallback and daily cap')

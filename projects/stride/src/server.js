@@ -16,7 +16,7 @@ const tools=[
  tool('add_study_comment','Reply as coach on one study or planning entry. Preserve the learner’s own words in their thread.',{parent:string,detail:string},['parent','detail']),
  tool('record_week_review','Record a weekly checkpoint after review. Include the evidence or feedback.',{week:integer,status:{type:'string',enum:['Passed','Needs practice','Pending']},detail:string,version:integer},['week','status','detail','version'])
 ]
-async function run(db,user,op,a,coach){
+async function run(db,user,op,a,coach,key){
  need(user,'Sign in to access the journal.')
  const sql=(q,...args)=>db.prepare(q).bind(user,...args)
  const unpack=r=>r&&({...JSON.parse(r.body),version:r.version,updated:r.updated})
@@ -37,8 +37,11 @@ async function run(db,user,op,a,coach){
    task:0,minutes:0,confidence:0,status:result.accepted?'Completed':'In progress',github:'',
    blocker:'',next:result.accepted?'Explain the time and space complexity.':'Review the first failing case and try again.',
    practice:{index:a.index,source:a.source,feedback:result.feedback,firstFailure:result.results?.find(t=>!t.ok)??null,accepted:!!result.accepted,passed,total:p.tests.length}}
+  const requested=a.aiReview===true
+  if(requested&&key)record.practice.aiAttempt=true
   await sql('INSERT INTO journal VALUES(?,?,?,?,?,?,?)',id,record.kind,'',JSON.stringify(record),1,now).run()
-  return {...result,record}
+  const review=!requested?{}:key?await instantReview(key,sql,record,p,result.error):{notice:'AI is not configured. Saved for scheduled review.'}
+  return {...result,record,...review}
  }
  if(op==='read_study_journal'){
   const rows=(await sql('SELECT * FROM journal WHERE owner=? ORDER BY updated DESC').all()).results
@@ -115,5 +118,5 @@ export default {async fetch(req,env){
   }catch(e){return rpc({isError:true,content:[{type:'text',text:e.message}]})}
  }
  if(req.headers.get('sec-fetch-site')==='cross-site')return new Response('Forbidden',{status:403})
- try{return json({data:await run(env.DB,user,payload.op,payload.args||{},false)})}catch(e){return json({error:e.message})}
+ try{return json({data:await run(env.DB,user,payload.op,payload.args||{},false,env.OPENAI_API_KEY)})}catch(e){return json({error:e.message})}
 }}

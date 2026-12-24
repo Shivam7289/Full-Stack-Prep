@@ -1,4 +1,4 @@
-let problem=0,checking=false,consented=false
+let problem=0,checking=false,consented=false,aiEnabled=false
 const drafts={},reports={}
 function practiceLink(t){
  const i=challenges.findIndex(p=>p.task===t)
@@ -30,9 +30,9 @@ function practiceView(){
  <div class="between edithead"><b>${icon('code')} C# · Mono 6.12</b><div class="inline">${btn('lab:download','Download','','download')}${btn('lab:reset','Reset')}</div></div>
  <div class="edittools between"><span id="position">Ln 1, Col 1</span><div class="inline">${btn('lab:smaller','A−')}<span id="fontValue">15px</span>${btn('lab:larger','A+')}${btn('lab:focus',focusMode?'Exit focus':'Focus mode')}${btn('lab:keys','Shortcuts')}</div></div>
  <div class="codearea"><div id="numbers" aria-hidden="true"></div><div class="source"><pre id="paint" aria-hidden="true"></pre><textarea spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off" maxlength="12000" id="solution" aria-label="C# method">${esc(readDraft(problem))}</textarea></div></div>
- <div class="between editfoot"><small id="draft">Method only · Standard imports included</small><div class="inline">${btn('lab:run','Run','btn secondary','play')}${btn('lab:submit','Submit','btn','check')}</div></div>
+ <div class="between editfoot"><label style="color:white;display:flex;align-items:center;gap:6px;font-size:.85rem"><input style="width:auto" id="aiReview" type="checkbox" ${aiEnabled?'checked':''}> AI hint on Submit · paid</label><small id="draft">Method only · Standard imports included</small><div class="inline">${btn('lab:run','Run','btn secondary','play')}${btn('lab:submit','Submit','btn','check')}</div></div>
  </section>
- <small class="runtime">Mono accepts <code>string[]</code> with null entries. Omit nullable reference annotations such as <code>string?</code> here. Run checks 3 examples. Submit checks all ${p.tests.length} cases and saves your code privately in Stride.</small>
+ <small class="runtime">AI hints send your method (first 3,000 characters), challenge and first failure or diagnostic to OpenAI. Up to 20 attempts per day (IST). Run skips AI. Mono accepts <code>string[]</code> with null entries. Omit nullable reference annotations such as <code>string?</code> here. Run checks 3 examples. Submit checks all ${p.tests.length} cases and saves your code privately in Stride.</small>
  <div id="activeCoach"></div><section class="results panel" id="resultsLab" aria-live="polite">${reports[problem]||previewTests(p)}</section>
  </div></div>`
 }
@@ -40,6 +40,7 @@ function previewTests(p){
  return `<h2>Test cases</h2>${p.tests.slice(0,3).map((t,i)=>`<div class="testrow"><span>${i+1}</span><code>${esc(t.slice(0,-1).map(x=>JSON.stringify(x)).join(', '))}</code><code>${esc(JSON.stringify(t.at(-1)))}</code></div>`).join('')}<small>Input on the left · Expected output on the right</small>`
 }
 function paintEditor(){
+ $('#aiReview').onchange=e=>{aiEnabled=e.target.checked}
  const e=$('#solution'),overlay=$('#paint'),num=$('#numbers')
  function paint(){
   num.textContent=e.value.split('\n').map((_,i)=>i+1).join('\n')
@@ -66,11 +67,12 @@ function busyLab(){
  document.querySelectorAll('[data-do^="lab:"]').forEach(el=>el.disabled=checking)
 }
 function labReport(r,submit){
+ const review=r.comment?`<div class="feedback"><p>${esc(r.comment.detail)}</p></div>`:r.notice?`<p role="status">${esc(r.notice)}</p>`:''
  const log=r.record?`<div class="inline sub">${btn('entry:'+r.record.id,'Open log and comment','link','chat')}</div>`:''
- if(r.error)return `<h2>Compiler or runtime error</h2>${hintPanel(r.feedback,true)}<pre>${esc(r.error)}</pre>${log}`
+ if(r.error)return `<h2>Compiler or runtime error</h2>${review}${hintPanel(r.feedback,true)}<pre>${esc(r.error)}</pre>${log}`
  const passed=r.results.filter(x=>x.ok).length
  return `<div class="between"><h2 class="${r.accepted?'good':'danger'}">${r.accepted?submit?'Accepted':'Examples passed':'Review failed cases'}</h2><b>${passed} / ${r.results.length}</b></div>
- ${hintPanel(r.feedback,true)}
+ ${review}${hintPanel(r.feedback,true)}
  ${r.results.map((t,i)=>`<details ${i===r.results.findIndex(x=>!x.ok)?'open':''}><summary class="${t.ok?'good':'danger'}">Case ${i+1} · ${t.ok?'Passed':'Failed'}</summary><div class="example"><div>Input</div><code>${esc(t.args.map(x=>JSON.stringify(x)).join(', '))}</code><div>Expected</div><code>${esc(JSON.stringify(t.expected))}</code><div>Actual</div><code>${esc(JSON.stringify(t.actual))}</code></div></details>`).join('')}
  ${r.output?'<pre>'+esc(r.output)+'</pre>':''}${log}`
 }
@@ -104,15 +106,15 @@ async function labAction(id){
   a.href=URL.createObjectURL(new Blob([program+'\n// Expected results in order: '+JSON.stringify(p.tests.map(t=>t.at(-1)))],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);return
  }
  if(id.startsWith('allow')){modal.close();consented=true;id=id.slice(5)}
- if(!consented)return openBox('Run C# with Wandbox?',`<p>Run and Submit send your method and the test program to <a href="https://wandbox.org/" target="_blank" rel="noopener noreferrer">Wandbox</a>, a third-party compiler. Sharing is disabled in the compiler request. Leave out confidential code and personal data.</p><p class="sub">Submit also saves your code and test result in your private Stride journal. Nothing is published to GitHub from this editor.</p><div class="inline sub">${btn('lab:allow'+id,'Allow for this tab','btn')}${btn('close','Cancel','btn secondary')}</div>`)
+ if(!consented)return openBox('Run C# with Wandbox?',`<p>Run and Submit send your method and the test program to <a href="https://wandbox.org/" target="_blank" rel="noopener noreferrer">Wandbox</a>, a third-party compiler. Sharing is disabled in the compiler request. Leave out confidential code and personal data.</p><p class="sub">Submit also saves your code and test result in your private Stride journal. Optional AI hints use GPT-5.4 nano on Submit only. OpenAI API charges may apply. Nothing is published to GitHub from this editor.</p><div class="inline sub">${btn('lab:allow'+id,'Allow for this tab','btn')}${btn('close','Cancel','btn secondary')}</div>`)
  const submit=id==='submit'
  const savedView={x:e.scrollLeft,y:e.scrollTop,start:e.selectionStart,end:e.selectionEnd}
  checking=true;busyLab();$('#activeCoach').innerHTML=''
  $('#resultsLab').innerHTML='<h2>Running tests…</h2><p>Compiling with Mono. This can take a few seconds.</p>'
  const before=practiceStats().score
  try{
-  const r=await api('judge',{source:e.value,index:i,submit,consent:true})
-  if(r.record){data.unshift(r.record);stats()}
+  const r=await api('judge',{source:e.value,index:i,submit,consent:true,aiReview:submit&&aiEnabled})
+  if(r.record){data.unshift(r.record);if(r.comment)data.unshift(r.comment);stats()}
   reports[i]=labReport(r,submit)
   if(practiceStats().score>before)notify('Solved! +'+points(p)+' Stride points')
  }catch(err){reports[i]='<h2>Run unavailable</h2><p class="error">'+esc(err.message)+'</p>'}
