@@ -22,7 +22,7 @@ Open http://127.0.0.1:4173 while the local demo runs. The preview uses a fixed t
 
 ## Practice workspace
 
-Open the Practice tab for six original C# challenges. Each editor accepts a complete public static method. Use Mono-compatible C# syntax without nullable reference annotations. The editor keeps local drafts. Run checks three examples. Submit stores an attempt in the journal and tests the full set. The first accepted submission per problem earns 10 or 20 personal practice points.
+Open the Practice tab for seven original C# challenges. Each editor accepts a complete public static method. Use Mono-compatible C# syntax without nullable reference annotations. The editor keeps local drafts. Run checks three examples. Submit stores an attempt in the journal and tests the full set. The first accepted submission per problem earns 10 or 20 personal practice points.
 
 The editor asks for consent before sending source and test scaffolding to the external Wandbox compiler. Use only non-sensitive practice code. The site's server never compiles submitted programs locally. Download generates a C# console program for use without the remote service.
 

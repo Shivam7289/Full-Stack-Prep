@@ -80,7 +80,7 @@ const doc={addEventListener(){},querySelectorAll(){return []},querySelector(key)
 runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
 data=testData;stats();assert.equal(practiceStats().score,10)
 tab=5
-for(problem=0;problem<6;problem++){
+for(problem=0;problem<challenges.length;problem++){
  render()
  assert.ok(root.innerHTML.includes('id="solution"'))
  assert.ok(root.innerHTML.includes(challenges[problem].title))
@@ -89,7 +89,24 @@ for(problem=0;problem<6;problem++){
  assert.ok(buildProgram(challenges[problem],starter(challenges[problem]),challenges[problem].tests).includes('public static void Main()'))
 }
 `,{...sandbox,document:doc,testData:await view()})
-console.log('PASS • consent, case results, draft vs submission, score deduplication, 6 editors')
+console.log('PASS • consent, case results, draft vs submission, score deduplication, 7 editors')
+runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
+data=testData;stats();render()
+assert.equal(tab,5)
+assert.equal(problem,6)
+assert.equal(practiceOrder[2],6)
+assert.equal(practiceOrder[3],2)
+assert.equal(challenges[2].task,8)
+assert.equal(practiceStats().score,10)
+assert.ok(root.innerHTML.includes('3. Reverse a string'))
+assert.ok(root.innerHTML.includes('10 / 90'))
+const reverse=challenges[problem]
+assert.ok(starter(reverse).includes('string ReverseString(string input)'))
+assert.equal(reverse.tests.length,10)
+for(const [input,expected] of reverse.tests)assert.equal([...input].reverse().join(''),expected)
+assert.ok(buildProgram(reverse,starter(reverse),reverse.tests).includes('Solution.ReverseString("CODE")'))
+`,{...sandbox,document:doc,testData:await view(),window:{addEventListener(){},location:{hash:'#practice/reverse-string'}}})
+console.log('PASS • reversal link, selector order, stable scores, ten test vectors')
 const pending=await mcp('pending_practice_reviews',{})
 assert.equal(pending.length,3)
 const wrong=pending.find(p=>!p.practice.accepted)
@@ -119,7 +136,7 @@ key('Enter');assert.equal(field.value,'{\\n    \\n}');assert.equal(field.selecti
 key('Tab');assert.equal(field.selectionStart,10)
 assert.ok(!hintPanel({title:'test',hint:'<script>',follow:'more'}).includes('<script>'))
 `,{...sandbox,document:doc})
-console.log('PASS • all 51 hint mappings, editor input, error guidance and private coach queue')
+console.log('PASS • all challenge hint mappings, editor input, error guidance and private coach queue')
 const submitAI=(args={})=>api('judge',{...trial,submit:true,aiReview:true,...args},'C').then(r=>r.data)
 let requests=0,answer='Your method changes the original array. What will the caller see after this method runs?'
 globalThis.fetch=async(url,opts)=>{

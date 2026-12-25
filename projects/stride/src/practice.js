@@ -16,9 +16,9 @@ function readDraft(i){
 function practiceView(){
  const p=challenges[problem],{score,solved}=practiceStats(),attempts=sessions.filter(r=>r.practice?.index===problem)
  return `<div class="labhead between"><div><h1>Practice</h1><p>C# problem set · Week ${weekOf(p.task)}</p></div>
- <div class="points"><div>${icon('goal')} <strong>${score} / 80</strong> Stride points</div><small>${solved.size} of 6 solved</small>${btn('lab:score','Scoring','link','info')}</div></div>
+ <div class="points"><div>${icon('goal')} <strong>${score} / ${challenges.reduce((sum,q)=>sum+points(q),0)}</strong> Stride points</div><small>${solved.size} of ${challenges.length} solved</small>${btn('lab:score','Scoring','link','info')}</div></div>
  <div class="workbench"><section class="brief panel">
- <label class="choose">Problem<select id="choose">${challenges.map((q,i)=>`<option value="${i}" ${i===problem?'selected':''}>${solved.has(i)?'✓ ':''}${i+1}. ${esc(q.title)}</option>`).join('')}</select></label>
+ <label class="choose">Problem<select id="choose">${practiceOrder.map((i,position)=>`<option value="${i}" ${i===problem?'selected':''}>${solved.has(i)?'✓ ':''}${position+1}. ${esc(challenges[i].title)}</option>`).join('')}</select></label>
  <div class="inline"><span class="state ${p.level==='Easy'?'green':'yellow'}">${p.level}</span><span class="state">${p.topic}</span><small>${solved.has(problem)?'Solved':'+'+points(p)+' pts'}</small></div>
  <h2>${esc(p.title)}</h2><p>${esc(p.prompt)}</p>
  <div class="coachbox" id="coaching">${coachHistory(problem)}</div><h3>Examples</h3>${p.tests.slice(0,2).map(test=>`<div class="example"><div>Input</div><code>${esc(test.slice(0,-1).map(x=>JSON.stringify(x)).join(', '))}</code><div>Output</div><code>${esc(JSON.stringify(test.at(-1)))}</code></div>`).join('')}

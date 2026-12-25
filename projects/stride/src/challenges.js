@@ -23,8 +23,14 @@ const challenges=[
  {title:'Longest unique substring',topic:'Sliding window',level:'Medium',method:'int LongestUnique(string text)',task:34,
  prompt:'Find the length of the longest contiguous substring without repeated characters. The string contains ASCII characters and is case-sensitive. An empty string has length zero.',
  hint:'Keep a moving left boundary. When a character repeats inside the current window, advance the boundary past its earlier position.',related:['Longest Substring Without Repeating Characters','longest-substring-without-repeating-characters'],
- tests:[["abcabcbb",3],["abba",2],["",0],["zzzzz",1],["pwwkew",3],["aA ",3],["dvdf",3],["tmmzuxt",5],["a b c",3]]}
+ tests:[["abcabcbb",3],["abba",2],["",0],["zzzzz",1],["pwwkew",3],["aA ",3],["dvdf",3],["tmmzuxt",5],["a b c",3]]},
+ {title:'Reverse a string',topic:'Two pointers',level:'Easy',method:'string ReverseString(string input)',task:3,
+ prompt:'Reverse a non-null ASCII string using two pointers. Keep every space and preserve letter case. Avoid built-in reversal methods. Aim for linear time. Tests check the result. Review your approach separately.',
+ hint:'Trace the two indices for CODE and HELLO. When should swapping stop?',related:['Reverse String','reverse-string'],
+ tests:[['CODE','EDOC'],['HELLO','OLLEH'],['',''],['A','A'],['ab','ba'],['A B','B A'],['Hello','olleH'],[' A!','!A '],['aabb','bbaa'],['ABC','CBA']]}
 ]
+// Journal entries and local drafts use the original array index.
+const practiceOrder=challenges.map((_,i)=>i).sort((a,b)=>challenges[a].task-challenges[b].task)
 const points=p=>p.level==='Easy'?10:20
 const starter=p=>'public static '+p.method+'\n{\n    // Write your solution here\n    throw new NotImplementedException();\n}'
 

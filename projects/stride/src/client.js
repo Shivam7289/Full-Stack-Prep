@@ -200,4 +200,8 @@ document.addEventListener('submit',async e=>{
 })
 window.addEventListener('focus',()=>{if(tab!==5&&loaded&&!modal.open&&document.activeElement?.tagName!=='INPUT')load()})
 if(window.location?.hash==='#practice')tab=5
+if(window.location?.hash==='#practice/reverse-string'){
+ problem=challenges.findIndex(p=>p.task===3)
+ tab=5
+}
 load(true)

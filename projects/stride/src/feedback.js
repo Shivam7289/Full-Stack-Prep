@@ -6,7 +6,8 @@ const questions=[
  ['Which pair of positions reaches the target?','Can one entry be used twice?','Equal amounts are allowed at different positions.','What happens before any pair exists?','Do you exclude negative amounts too early?','Try a pair of zeroes at different positions.','If you find no partner, what should you return?','Are you accidentally pairing 5 with itself?'],
  ['Must matching letters be in the same order?','Compare how many times each letter appears.','What happens when both labels have no characters?','Do the lengths agree?','Should identical one-letter strings match?','Which letter has no partner?','Are repeated letters counted separately?','Are leftover counts checked?'],
  ['What is the last unmatched opening bracket?','Do matching counts guarantee the right nesting order?','Are there any unmatched brackets in an empty string?','What happens if the first character closes a pair?','Are any opening brackets left after the loop?','Should consecutive complete pairs be valid?','Trace the innermost pair first.','Do the bracket types match?','Check the stack before removing the last item.'],
- ['Trace the current substring when a repeats.','Can the left edge move backwards at the second a?','What is the longest length before any characters arrive?','How long can a substring of one repeating character be?','Does the candidate have to be contiguous?','Do a, A and space count separately?','Which characters can stay when d repeats?','Check whether the earlier t is still in the active window.','Does a space count as a character?']
+ ['Trace the current substring when a repeats.','Can the left edge move backwards at the second a?','What is the longest length before any characters arrive?','How long can a substring of one repeating character be?','Does the candidate have to be contiguous?','Do a, A and space count separately?','Which characters can stay when d repeats?','Check whether the earlier t is still in the active window.','Does a space count as a character?'],
+ ['Trace the positions of C and E after the first swap.','What happens to the middle character?','Which indices exist in an empty string?','Does a single character need a swap?','Did one assignment overwrite a character you still needed?','Does the space survive?','Check the original casing.','Where should a leading space end up?','Can equal characters occur at different positions?','Are you visiting an already swapped pair?']
 ]
 const reflections=[
  'How much extra memory would you need if all IDs were different?',
@@ -14,7 +15,8 @@ const reflections=[
  'What does your approach store before it sees the second amount?',
  'What changes if the alphabet grows beyond 26 letters?',
  'Which input creates the deepest stack?',
- 'Can either end of your window move backward?'
+ 'Can either end of your window move backward?',
+ 'How much memory does your mutable copy use as the input grows?'
 ]
 function feedbackFor(index,source,r){
  const error=r.error||''
