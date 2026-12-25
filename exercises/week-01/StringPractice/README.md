@@ -38,3 +38,9 @@ The proposed approach uses a mutable StringBuilder, swaps the outer characters a
 | HELLO | H and O at (0, 4) | E and L at (1, 3) | (2, 2) |
 
 The first proposed stop test, right > left, already holds at the start. The revised idea of stopping when indices meet or cross covers both lengths. C# spells greater than or equal as `>=`. Before coding, write the continuation test and estimate the cost of the swaps and the mutable buffer.
+
+## Reversal complexity
+
+The two pointers make floor(n/2) swaps, so the loop takes O(n) time with constant-time indexed swaps. Two indices and a temporary character use O(1) space. Reversing a supplied character array in place needs only this fixed workspace.
+
+For a C# string input, making a mutable copy with ToCharArray or a StringBuilder initialized from the input adds O(n) auxiliary space. This holds even when excluding the returned string. For example, HELLO needs two swaps and five character slots in the mutable copy.
