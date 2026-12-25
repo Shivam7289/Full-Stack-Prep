@@ -15,3 +15,9 @@ Would the set from Day 1 preserve all the information needed for this task?
 ## Check the method
 
 Open Practice → Count valid IDs in Stride. Run checks three examples. Submit checks seven cases. Compare each unexpected result with the hand trace. Explain the time and extra space used by your method.
+
+## First dry run · Pending revision
+
+The initial predictions were A = 2, B = 0 and C = 1. The running count for A was `0, 1, 1, 1, 1, 2, 2, 2`.
+
+The proposed approach returned zero for an empty array, skipped blank entries, trimmed IDs, tracked repeats separately and returned the size of a set. That measures distinct values. Revisit the fourth entry of A under the rule that each valid occurrence counts. Try tracing `["X", "X"]` before revising the approach.
