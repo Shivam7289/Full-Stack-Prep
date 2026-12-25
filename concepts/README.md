@@ -177,3 +177,24 @@ Console.WriteLine(sb.ToString().Length);
 Each ToString copies the current text. Across n snapshots the total is n(n + 1)/2, giving O(n²) time. Reading sb.Length inside the loop costs O(1) per iteration, even if the value is assigned to a local variable.
 
 Next, trace two indices moving inward through the character array for CODE. Record the array after each swap and decide when to stop.
+
+## Week 1 · Day 3 · Membership and frequency
+
+A HashSet<char> stores distinct characters. A Dictionary<char, int> maps each character to one integer count. Keys are unique and values may repeat. Both type arguments can be the same type in other dictionaries. Key lookup averages O(1) for characters.
+
+Run this example in a C# console project with `dotnet run`. Predict each line before running it.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+var seen = new HashSet<char> { 'B', 'A', 'N' };
+var counts = new Dictionary<char, int> { ['B'] = 1, ['A'] = 1, ['N'] = 1 };
+Console.WriteLine(seen.Add('A')); // False
+counts['A'] = 2;
+Console.WriteLine(counts.Count);  // 3 distinct keys
+Console.WriteLine(counts['A']);  // 2 occurrences
+Console.WriteLine(counts.TryGetValue('X', out int value)); // False
+```
+
+Add throws for an existing key. Indexer assignment inserts or replaces a value. Reading a missing key with the indexer throws. Trace the last two letters of BANANA and verify that the final counts sum to six.
