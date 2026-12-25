@@ -76,3 +76,17 @@ Console.WriteLine(ids.Count);
 ```
 
 Case folding leaves spaces intact. Both IsNullOrEmpty and IsNullOrWhiteSpace accept null and the empty string. Only the latter also accepts a tab or spaces alone. Trim returns a string with outer whitespace removed. Assigning that result back to an array slot changes what the caller sees. Keeping the result in a local variable preserves the original entry.
+
+## Week 1 · Day 2 · Time and auxiliary space
+
+[CountValid](../exercises/week-01/CountValid/Program.cs) visits each of n entries once. Time complexity describes how the work grows with input size. The loop body runs n times. For bounded ID lengths the time is O(n). If S is the total number of characters, the worst-case time is O(n + S) because IsNullOrWhiteSpace can inspect every character of an all-whitespace string.
+
+Auxiliary space counts extra working memory beyond the input. The index and counter occupy fixed space, so CountValid uses O(1) auxiliary space. Including the input, the array and its strings take O(n + S) space.
+
+| Storage | Slots at n = 100 | Growth |
+| --- | ---: | --- |
+| Original array | 100 | O(n) |
+| Original plus one shallow copy | 200 | O(n) |
+| Square array with n rows of n slots | 10,000 | O(n²) |
+
+One copy adds n slots. Doubling n doubles the slots in two arrays and quadruples the slots in the square array. A shallow copy of a string array copies references, leaving the strings shared.
