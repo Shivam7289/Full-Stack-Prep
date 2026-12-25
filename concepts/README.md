@@ -151,3 +151,29 @@ Console.WriteLine(result);
 ```
 
 Length counts occupied character slots. Capacity counts available slots including the occupied ones. The fifth append needs more storage. StringBuilder uses mutable buffers, and a final ToString copies the accumulated text into an immutable string. With one ToString at the end, n single-character appends take O(n) time overall and O(n) buffer space.
+
+## Week 1 · Day 3 · Counting copies
+
+For growing n, the leading terms of 5n + 10, n² + 100n + 50 and 3n³ + 5n² + n give O(n), O(n²) and O(n³). A fixed 1,000 operations simplify to O(1).
+
+Run this in a C# console project with `dotnet run`. Expect 10 characters copied across four snapshots and 4 in the final snapshot alone.
+
+```csharp
+using System;
+using System.Text;
+
+var sb = new StringBuilder(10);
+int copied = 0;
+for (int i = 0; i < 4; i++)
+{
+    sb.Append('A');
+    string snapshot = sb.ToString();
+    copied += snapshot.Length;
+}
+Console.WriteLine(copied);
+Console.WriteLine(sb.ToString().Length);
+```
+
+Each ToString copies the current text. Across n snapshots the total is n(n + 1)/2, giving O(n²) time. Reading sb.Length inside the loop costs O(1) per iteration, even if the value is assigned to a local variable.
+
+Next, trace two indices moving inward through the character array for CODE. Record the array after each swap and decide when to stop.
