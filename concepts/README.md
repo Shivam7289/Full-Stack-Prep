@@ -90,3 +90,11 @@ Auxiliary space counts extra working memory beyond the input. The index and coun
 | Square array with n rows of n slots | 10,000 | O(n²) |
 
 One copy adds n slots. Doubling n doubles the slots in two arrays and quadruples the slots in the square array. A shallow copy of a string array copies references, leaving the strings shared.
+
+## Week 1 · Day 2 · Interview practice
+
+Two consecutive loops of n constant-time operations perform 2n operations, giving O(n) time. Nesting one full loop inside the other performs n² operations, giving O(n²) time. Both use O(1) auxiliary space when only the loop counters are retained. Three length-n arrays occupy 3n slots, giving O(n) space.
+
+[FirstDuplicate](../exercises/week-01/IdCheck/attempt-02.md) can retain a million set entries when a million valid IDs remain distinct after trimming and case-insensitive comparison. [CountValid](../exercises/week-01/CountValid/Program.cs) retains a fixed number of counters.
+
+IsNullOrWhiteSpace scans characters with O(1) extra space. Trim can reuse an unchanged string or allocate a shorter one. The array and set can reference the same string. For n entries and T characters in newly allocated trimmed strings retained at peak, the worst-case extra space is O(n + T). With bounded ID lengths this simplifies to O(n). If S counts all input characters, T ≤ S and O(n + S) is also an upper bound.
