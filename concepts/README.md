@@ -129,3 +129,25 @@ for (int i = 0; i < 5; i++)
 ```
 
 The first append can reuse the literal. Later appends copy the growing prefix. Trace the previous lengths and add them to estimate the work over n appends. Compare the total work with the final length.
+
+## Week 1 · Day 3 · Why one loop can take quadratic time
+
+For n single-character appends using string concatenation, the previous text copied has lengths 0, 1, ..., n − 1. Adding them gives n(n − 1)/2 = n²/2 − n/2. The quadratic term dominates as n grows. At 10,000 appends the old text alone accounts for 49,995,000 character copies. This is cumulative work, not peak memory.
+
+Run the following in a C# console project with `dotnet run`. Watch when the capacity increases.
+
+```csharp
+using System;
+using System.Text;
+
+var builder = new StringBuilder(4);
+for (int i = 0; i < 5; i++)
+{
+    builder.Append('A');
+    Console.WriteLine($"{builder.Length} / {builder.Capacity}");
+}
+string result = builder.ToString();
+Console.WriteLine(result);
+```
+
+Length counts occupied character slots. Capacity counts available slots including the occupied ones. The fifth append needs more storage. StringBuilder uses mutable buffers, and a final ToString copies the accumulated text into an immutable string. With one ToString at the end, n single-character appends take O(n) time overall and O(n) buffer space.
