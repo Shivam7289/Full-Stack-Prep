@@ -98,3 +98,34 @@ Two consecutive loops of n constant-time operations perform 2n operations, givin
 [FirstDuplicate](../exercises/week-01/IdCheck/attempt-02.md) can retain a million set entries when a million valid IDs remain distinct after trimming and case-insensitive comparison. [CountValid](../exercises/week-01/CountValid/Program.cs) retains a fixed number of counters.
 
 IsNullOrWhiteSpace scans characters with O(1) extra space. Trim can reuse an unchanged string or allocate a shorter one. The array and set can reference the same string. For n entries and T characters in newly allocated trimmed strings retained at peak, the worst-case extra space is O(n + T). With bounded ID lengths this simplifies to O(n). If S counts all input characters, T ≤ S and O(n + S) is also an upper bound.
+
+## Week 1 · Day 3 · String identity and concatenation
+
+Run these examples together in a C# console project with `dotnet run`.
+
+```csharp
+using System;
+
+string original = new string(new[] { 'D', '7' });
+string saved = original;
+Console.WriteLine(ReferenceEquals(original, saved)); // True
+Console.WriteLine(original == "D7"); // True
+Console.WriteLine(ReferenceEquals(original, "D7")); // False
+Console.WriteLine(ReferenceEquals(string.Intern(original), "D7")); // True
+original += "X";
+Console.WriteLine(saved); // D7
+```
+
+Assignment copies the reference. Interning lets equal strings share a canonical instance. A string object's contents are fixed after creation. A variable can be reassigned, and a character array can be edited in place.
+
+```csharp
+string result = "";
+for (int i = 0; i < 5; i++)
+{
+    int previousLength = result.Length;
+    result += "A";
+    Console.WriteLine($"{previousLength} -> {result.Length}");
+}
+```
+
+The first append can reuse the literal. Later appends copy the growing prefix. Trace the previous lengths and add them to estimate the work over n appends. Compare the total work with the final length.
