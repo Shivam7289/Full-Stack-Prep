@@ -48,3 +48,5 @@ For a C# string input, making a mutable copy with ToCharArray or a StringBuilder
 [First reversal attempt](attempt-01.md) · Review loop progress and array conversion before running.
 
 [Second reversal attempt](attempt-02.md) · Pointer movement fixed. Review the conversion to a string.
+
+[Accepted reversal](attempt-03.md) · All ten Stride tests passed.
