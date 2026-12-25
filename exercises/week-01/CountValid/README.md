@@ -26,4 +26,10 @@ The proposed approach returned zero for an empty array, skipped blank entries, t
 
 A = 4, B = 0 and C = 3. The running count for A is `0, 1, 1, 2, 2, 3, 4, 4`. The fourth entry counts again because each valid occurrence matters.
 
-One counter is enough. The earlier suggestion to trim and store IDs in a set belongs to a distinct-ID task. A blank check can distinguish `" D7 "` from `"   "` directly. The C# implementation is still pending.
+One counter is enough. The earlier suggestion to trim and store IDs in a set belongs to a distinct-ID task. A blank check can distinguish `" D7 "` from `"   "` directly. The submitted method passed all seven cases in Stride.
+
+## Accepted attempt
+
+[Program.cs](Program.cs) preserves the submitted loop and adds a separate test harness. Run `dotnet run` in this folder with the .NET 10 SDK. The harness repeats the seven Stride examples and also checks that the input remains unchanged.
+
+The counter represents the number of valid entries in the part of the array already visited. With an empty array the loop runs zero times. For a readability improvement, try a foreach loop since the index only retrieves the current ID.
