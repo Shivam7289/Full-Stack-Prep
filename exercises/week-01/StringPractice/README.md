@@ -46,3 +46,5 @@ The two pointers make floor(n/2) swaps, so the loop takes O(n) time with constan
 For a C# string input, making a mutable copy with ToCharArray or a StringBuilder initialized from the input adds O(n) auxiliary space. This holds even when excluding the returned string. For example, HELLO needs two swaps and five character slots in the mutable copy.
 
 [First reversal attempt](attempt-01.md) · Review loop progress and array conversion before running.
+
+[Second reversal attempt](attempt-02.md) · Pointer movement fixed. Review the conversion to a string.
