@@ -89,17 +89,18 @@ for(problem=0;problem<challenges.length;problem++){
  assert.ok(buildProgram(challenges[problem],starter(challenges[problem]),challenges[problem].tests).includes('public static void Main()'))
 }
 `,{...sandbox,document:doc,testData:await view()})
-console.log('PASS • consent, case results, draft vs submission, score deduplication, 7 editors')
+console.log('PASS • consent, case results, draft vs submission, score deduplication, 8 editors')
 runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
 data=testData;stats();render()
 assert.equal(tab,5)
 assert.equal(problem,6)
 assert.equal(practiceOrder[2],6)
-assert.equal(practiceOrder[3],2)
+assert.equal(practiceOrder[3],7)
+assert.equal(practiceOrder[4],2)
 assert.equal(challenges[2].task,8)
 assert.equal(practiceStats().score,10)
 assert.ok(root.innerHTML.includes('3. Reverse a string'))
-assert.ok(root.innerHTML.includes('10 / 90'))
+assert.ok(root.innerHTML.includes('10 / 100'))
 const reverse=challenges[problem]
 assert.ok(starter(reverse).includes('string ReverseString(string input)'))
 assert.equal(reverse.tests.length,10)
@@ -182,3 +183,17 @@ runInNewContext(readFileSync('src/challenges.js','utf8')+readFileSync('src/feedb
 assert.match(feedbackFor(6,'return ch.ToString();',{results:[{ok:false,actual:'System.Char[]'}]}).hint,/constructor/)
 `,{assert})
 console.log('PASS • timeout, throttle, service and reverse string hints')
+runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
+data=testData;stats();render()
+assert.equal(tab,5)
+assert.equal(problem,7)
+assert.ok(practiceLink(3).includes('Character frequencies'))
+assert.ok(root.innerHTML.includes('4. Character frequencies'))
+const frequency=challenges[problem]
+assert.ok(buildProgram(frequency,starter(frequency),frequency.tests).includes('Solution.CountCharacters("BANANA")'))
+for(const [s,expected] of frequency.tests){
+ const result=[...new Set(s)].sort().map(c=>(c===' '?'[space]':c)+'='+(s.split(c).length-1)).join(', ')||'{}'
+ assert.equal(result,expected)
+}
+`,{...sandbox,document:doc,testData:await view(),window:{addEventListener(){},location:{hash:'#practice/character-frequencies'}}})
+console.log('PASS • frequency link, examples, all ten dictionary fixtures')

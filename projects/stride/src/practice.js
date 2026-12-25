@@ -1,8 +1,7 @@
 let problem=0,checking=false,consented=false,aiEnabled=false
 const drafts={},reports={}
 function practiceLink(t){
- const i=challenges.findIndex(p=>p.task===t)
- return i<0?'':`<div class="sub">${btn('lab:pick'+i,'Open C# workspace','btn','code')}</div>`
+ return practiceOrder.filter(i=>challenges[i].task===t).map(i=>`<div class="sub">${btn('lab:pick'+i,t===3?challenges[i].title:'Open C# workspace','btn','code')}</div>`).join('')
 }
 function practiceStats(){
  const solved=new Set(sessions.filter(r=>r.practice?.accepted).map(r=>r.practice.index))

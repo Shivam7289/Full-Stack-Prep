@@ -52,3 +52,9 @@ For a C# string input, making a mutable copy with ToCharArray or a StringBuilder
 [Accepted reversal](attempt-03.md) · All ten Stride tests passed.
 
 [Direct conversion](attempt-04.md) · Ten cases passed without the extra StringBuilder.
+
+## Character frequencies
+
+The BANANA trace ends at B = 1, A = 3, N = 2. Preserve key casing. Dictionary.Add throws ArgumentException on a duplicate key before the next statement runs. Indexer assignment can replace an existing value. Incrementing a missing key throws KeyNotFoundException because the increment reads the current value first.
+
+In Stride Practice, choose Character frequencies. Return a Dictionary<char, int> for non-null ASCII input, preserving spaces and case. Run checks three examples. Submit checks ten, ignoring dictionary enumeration order. Try without sorting.

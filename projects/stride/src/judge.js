@@ -15,7 +15,12 @@ ${source}
 #line default
 }
 public class Runner {
- static void Print(int index,object value) {
+ ${p.frequency?`static void Print(int index,Dictionary<char,int> counts) {
+  object display = counts == null ? null : counts.Count == 0 ? "{}" :
+   string.Join(", ",counts.OrderBy(pair => pair.Key).Select(pair => (pair.Key == ' ' ? "[space]" : pair.Key.ToString()) + "=" + pair.Value));
+  Emit(index,display);
+ }
+ static void Emit`:'static void Print'}(int index,object value) {
   string ans=value==null?"~":Convert.ToBase64String(Encoding.UTF8.GetBytes(value.ToString()));
   Console.WriteLine("\\n__case__"+index+":"+ans);
  }
@@ -41,7 +46,7 @@ async function judge(a){
  }catch(e){
   const timeout=deadline.aborted||e.name==='TimeoutError'||status===504||status===408
   const reason=timeout?'The compiler request timed out. The service may be busy or the code may still be running.':status===429?'Compiler request limit reached. Wait a moment before retrying.':'No usable response from Wandbox'+(status?' (HTTP '+status+')': '')+'. Retry or download the C# test program.'
-  const hint=p.task===3&&/while\s*\(/.test(source)?' Trace CODE. After the first swap, which two indices will the next iteration visit?':''
+  const hint=p.task===3&&!p.frequency&&/while\s*\(/.test(source)?' Trace CODE. After the first swap, which two indices will the next iteration visit?':''
   throw Error(reason+hint)
  }
  const error=String(r.compiler_error||r.program_error||r.signal||r.compiler_output||'').slice(0,2000)

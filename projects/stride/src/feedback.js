@@ -7,7 +7,8 @@ const questions=[
  ['Must matching letters be in the same order?','Compare how many times each letter appears.','What happens when both labels have no characters?','Do the lengths agree?','Should identical one-letter strings match?','Which letter has no partner?','Are repeated letters counted separately?','Are leftover counts checked?'],
  ['What is the last unmatched opening bracket?','Do matching counts guarantee the right nesting order?','Are there any unmatched brackets in an empty string?','What happens if the first character closes a pair?','Are any opening brackets left after the loop?','Should consecutive complete pairs be valid?','Trace the innermost pair first.','Do the bracket types match?','Check the stack before removing the last item.'],
  ['Trace the current substring when a repeats.','Can the left edge move backwards at the second a?','What is the longest length before any characters arrive?','How long can a substring of one repeating character be?','Does the candidate have to be contiguous?','Do a, A and space count separately?','Which characters can stay when d repeats?','Check whether the earlier t is still in the active window.','Does a space count as a character?'],
- ['Trace the positions of C and E after the first swap.','What happens to the middle character?','Which indices exist in an empty string?','Does a single character need a swap?','Did one assignment overwrite a character you still needed?','Does the space survive?','Check the original casing.','Where should a leading space end up?','Can equal characters occur at different positions?','Are you visiting an already swapped pair?']
+ ['Trace the positions of C and E after the first swap.','What happens to the middle character?','Which indices exist in an empty string?','Does a single character need a swap?','Did one assignment overwrite a character you still needed?','Does the space survive?','Check the original casing.','Where should a leading space end up?','Can equal characters occur at different positions?','Are you visiting an already swapped pair?'],
+ ['Watch the count when A reappears.','Are A, a and the space separate keys?','What object should an empty input return?','What is the first count?','Do you reset a count on each visit?','Does your code change casing?','Do spaces count too?','Do punctuation and digits survive?','Which count changes on each visit to S?','What happens when the first key returns at the end?']
 ]
 const reflections=[
  'How much extra memory would you need if all IDs were different?',
@@ -16,7 +17,8 @@ const reflections=[
  'What changes if the alphabet grows beyond 26 letters?',
  'Which input creates the deepest stack?',
  'Can either end of your window move backward?',
- 'How much memory does your mutable copy use as the input grows?'
+ 'How much memory does your mutable copy use as the input grows?',
+ 'How does the number of distinct characters affect the dictionary size?'
 ]
 function feedbackFor(index,source,r){
  const error=r.error||''
@@ -26,7 +28,8 @@ function feedbackFor(index,source,r){
  const locate=re=>lines.findIndex(l=>re.test(l))+1
  const fromCompiler=Number(error.match(/Editor\((\d+),/)?.[1]||0)
  if(error){
-  if(challenges[index].task===3&&/timeout|timed out|killed|cpu time/i.test(error))return report('Check loop progress','After the first swap, have both indices moved toward the middle?',locate(/while\s*\(/))
+  if(challenges[index].frequency&&/KeyNotFoundException|same key|duplicate key/i.test(error))return report('Check the key','Which operation works on a missing key? What changes on the second visit?')
+  if(challenges[index].task===3&&!challenges[index].frequency&&/timeout|timed out|killed|cpu time/i.test(error))return report('Check loop progress','After the first swap, have both indices moved toward the middle?',locate(/while\s*\(/))
   const start=locate(/throw\s+new\s+NotImplementedException/)
   if(start&&/NotImplementedException/.test(error))return report('Start with one case','The starter still throws an exception. What should the method do for the smallest input?',start)
   const missingCtor=locate(/new\s+(?:HashSet|Dictionary|Stack|List)\s*<[^;]+>\s*;/)
@@ -42,7 +45,7 @@ function feedbackFor(index,source,r){
  }
  if(first>=0){
   const failed=r.results[first]
-  if(challenges[index].task===3&&failed.actual==='System.Char[]')return report('Case '+(first+1)+' · Return value','You returned the array type name. Which string constructor accepts a character array?',locate(/\.ToString\s*\(/))
+  if(challenges[index].task===3&&!challenges[index].frequency&&failed.actual==='System.Char[]')return report('Case '+(first+1)+' · Return value','You returned the array type name. Which string constructor accepts a character array?',locate(/\.ToString\s*\(/))
   if(index===0&&typeof failed.actual==='string'&&failed.actual.toLowerCase()===failed.expected?.toLowerCase()&&failed.actual!==failed.expected)
    return report('Case '+(first+1)+' · Return value','You found the right ID. Which occurrence supplies the capitalization?')
   return report('Case '+(first+1)+' · First mismatch',questions[index][first]||'Trace this input by hand and find the first step where your result changes.')

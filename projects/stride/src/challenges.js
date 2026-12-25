@@ -27,7 +27,12 @@ const challenges=[
  {title:'Reverse a string',topic:'Two pointers',level:'Easy',method:'string ReverseString(string input)',task:3,
  prompt:'Reverse a non-null ASCII string using two pointers. Keep every space and preserve letter case. Avoid built-in reversal methods. Aim for linear time. Tests check the result. Review your approach separately.',
  hint:'Trace the two indices for CODE and HELLO. When should swapping stop?',related:['Reverse String','reverse-string'],
- tests:[['CODE','EDOC'],['HELLO','OLLEH'],['',''],['A','A'],['ab','ba'],['A B','B A'],['Hello','olleH'],[' A!','!A '],['aabb','bbaa'],['ABC','CBA']]}
+ tests:[['CODE','EDOC'],['HELLO','OLLEH'],['',''],['A','A'],['ab','ba'],['A B','B A'],['Hello','olleH'],[' A!','!A '],['aabb','bbaa'],['ABC','CBA']]},
+ {title:'Character frequencies',topic:'Dictionary',level:'Easy',task:3,frequency:true,
+ method:'Dictionary<char,int> CountCharacters(string input)',
+ prompt:'Return a dictionary mapping each character in a non-null ASCII string to its count. Count spaces, preserve case and avoid sorting. Return an empty dictionary for empty input. Stride displays entries in character order for comparison. You can return keys in any order.',
+ hint:'How does the first visit to a key differ from later visits?',related:['Valid Anagram','valid-anagram'],
+ tests:[['BANANA','A=3, B=1, N=2'],['Aa A','[space]=1, A=2, a=1'],['','{}'],['Z','Z=1'],['aaaa','a=4'],['abAB','A=1, B=1, a=1, b=1'],['  ','[space]=2'],['112!','!=1, 1=2, 2=1'],['MISSISSIPPI','I=4, M=1, P=2, S=4'],['abcdefghijka','a=2, b=1, c=1, d=1, e=1, f=1, g=1, h=1, i=1, j=1, k=1']]}
 ]
 // Journal entries and local drafts use the original array index.
 const practiceOrder=challenges.map((_,i)=>i).sort((a,b)=>challenges[a].task-challenges[b].task)

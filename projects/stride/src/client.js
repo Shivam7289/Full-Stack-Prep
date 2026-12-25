@@ -204,4 +204,8 @@ if(window.location?.hash==='#practice/reverse-string'){
  problem=challenges.findIndex(p=>p.task===3)
  tab=5
 }
+if(window.location?.hash==='#practice/character-frequencies'){
+ problem=challenges.findIndex(p=>p.frequency)
+ tab=5
+}
 load(true)
