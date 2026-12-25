@@ -27,3 +27,14 @@ Use non-null ASCII strings, preserve spaces and treat uppercase and lowercase le
 1. Trace the first and last indices as you reverse `"D7X"` and `"CODE"`. Write a method that returns the reversed text without built-in reversal.
 2. Count each character without sorting. For `"Aa A"`, check that uppercase A occurs twice, lowercase a once and space once.
 3. Test both methods on an empty string, a single character and repeated characters. Explain the time and extra memory used, including any character buffers.
+
+## Two-pointer dry run
+
+The proposed approach uses a mutable StringBuilder, swaps the outer characters and moves both indices inward. The learner identified both swap pairs for each input. The positions below are zero-based.
+
+| Input | First pair | Second pair | Final (low, high) |
+| --- | --- | --- | --- |
+| CODE | C and E at (0, 3) | O and D at (1, 2) | (2, 1) |
+| HELLO | H and O at (0, 4) | E and L at (1, 3) | (2, 2) |
+
+The first proposed stop test, right > left, already holds at the start. The revised idea of stopping when indices meet or cross covers both lengths. C# spells greater than or equal as `>=`. Before coding, write the continuation test and estimate the cost of the swaps and the mutable buffer.
