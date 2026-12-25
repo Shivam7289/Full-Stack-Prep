@@ -49,3 +49,30 @@ foreach (var value in examples)
 ```
 
 An empty string has length zero. A null reference has no string to inspect. Checking before Trim avoids calling a method on null. The annotation helps the compiler warn about unsafe use. It does not check values at runtime.
+
+## Week 1 · Day 2 · Collection size, type and equality
+
+For [Count valid IDs](../exercises/week-01/CountValid/README.md), decide whether repeated entries matter before choosing a collection.
+
+| Collection | Size | Repeats | Access |
+| --- | --- | --- | --- |
+| T[] | Fixed after creation | Allowed | By index |
+| List<T> | Can grow and shrink | Allowed | By index |
+| HashSet<T> | Can grow and shrink | Unique under its comparer | By membership |
+
+Each has one declared element type. Both List<object> and object[] can hold a string, an integer and a Boolean. A List<string> gives stronger compile-time checks for IDs.
+
+Run this in Program.cs of a .NET console project with `dotnet run`. Expect True, False, True and 2 on separate lines.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+Console.WriteLine(ids.Add("ABC"));
+Console.WriteLine(ids.Add("abc"));
+Console.WriteLine(ids.Add(" ABC "));
+Console.WriteLine(ids.Count);
+```
+
+Case folding leaves spaces intact. Both IsNullOrEmpty and IsNullOrWhiteSpace accept null and the empty string. Only the latter also accepts a tab or spaces alone. Trim returns a string with outer whitespace removed. Assigning that result back to an array slot changes what the caller sees. Keeping the result in a local variable preserves the original entry.
