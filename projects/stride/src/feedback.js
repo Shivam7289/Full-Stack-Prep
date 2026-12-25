@@ -26,6 +26,7 @@ function feedbackFor(index,source,r){
  const locate=re=>lines.findIndex(l=>re.test(l))+1
  const fromCompiler=Number(error.match(/Editor\((\d+),/)?.[1]||0)
  if(error){
+  if(challenges[index].task===3&&/timeout|timed out|killed|cpu time/i.test(error))return report('Check loop progress','After the first swap, have both indices moved toward the middle?',locate(/while\s*\(/))
   const start=locate(/throw\s+new\s+NotImplementedException/)
   if(start&&/NotImplementedException/.test(error))return report('Start with one case','The starter still throws an exception. What should the method do for the smallest input?',start)
   const missingCtor=locate(/new\s+(?:HashSet|Dictionary|Stack|List)\s*<[^;]+>\s*;/)
@@ -41,6 +42,7 @@ function feedbackFor(index,source,r){
  }
  if(first>=0){
   const failed=r.results[first]
+  if(challenges[index].task===3&&failed.actual==='System.Char[]')return report('Case '+(first+1)+' · Return value','You returned the array type name. Which string constructor accepts a character array?',locate(/\.ToString\s*\(/))
   if(index===0&&typeof failed.actual==='string'&&failed.actual.toLowerCase()===failed.expected?.toLowerCase()&&failed.actual!==failed.expected)
    return report('Case '+(first+1)+' · Return value','You found the right ID. Which occurrence supplies the capitalization?')
   return report('Case '+(first+1)+' · First mismatch',questions[index][first]||'Trace this input by hand and find the first step where your result changes.')

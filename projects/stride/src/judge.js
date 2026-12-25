@@ -31,12 +31,19 @@ async function judge(a){
  need(source,'Enter your C# method.')
  const tests=a.submit?p.tests:p.tests.slice(0,3)
  const code=buildProgram(p,source,tests)
- let r
+ const deadline=AbortSignal.timeout(25000)
+ let r,status
  try{
-  const res=await fetch('https://wandbox.org/api/compile.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({compiler:'mono-6.12.0.199',code,save:false}),signal:AbortSignal.timeout(25000)})
+  const res=await fetch('https://wandbox.org/api/compile.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({compiler:'mono-6.12.0.199',code,save:false}),signal:deadline})
+  status=res.status
   if(!res.ok)throw Error()
   r=await res.json()
- }catch{throw Error('Compiler unavailable. Your draft is saved in this browser if local storage is enabled. Retry or download the C# test program.')}
+ }catch(e){
+  const timeout=deadline.aborted||e.name==='TimeoutError'||status===504||status===408
+  const reason=timeout?'The compiler request timed out. The service may be busy or the code may still be running.':status===429?'Compiler request limit reached. Wait a moment before retrying.':'No usable response from Wandbox'+(status?' (HTTP '+status+')': '')+'. Retry or download the C# test program.'
+  const hint=p.task===3&&/while\s*\(/.test(source)?' Trace CODE. After the first swap, which two indices will the next iteration visit?':''
+  throw Error(reason+hint)
+ }
  const error=String(r.compiler_error||r.program_error||r.signal||r.compiler_output||'').slice(0,2000)
  if(String(r.status)!=='0')return {error:error||'Execution failed or timed out. Check the method signature and loop conditions.'}
  const output=String(r.program_output||'')

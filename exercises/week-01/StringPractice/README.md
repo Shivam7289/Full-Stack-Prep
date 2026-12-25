@@ -44,3 +44,5 @@ The first proposed stop test, right > left, already holds at the start. The revi
 The two pointers make floor(n/2) swaps, so the loop takes O(n) time with constant-time indexed swaps. Two indices and a temporary character use O(1) space. Reversing a supplied character array in place needs only this fixed workspace.
 
 For a C# string input, making a mutable copy with ToCharArray or a StringBuilder initialized from the input adds O(n) auxiliary space. This holds even when excluding the returned string. For example, HELLO needs two swaps and five character slots in the mutable copy.
+
+[First reversal attempt](attempt-01.md) · Review loop progress and array conversion before running.

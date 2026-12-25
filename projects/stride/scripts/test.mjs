@@ -168,3 +168,17 @@ assert.equal(requests,20)
 assert.ok(!html.includes('OPENAI_API_KEY'))
 globalThis.fetch=nativeFetch
 console.log('PASS • opt-in, private AI comments, code rejection, quota fallback and daily cap')
+const reverseTrial={...trial,index:6,source:'public static string ReverseString(string input){while(false){} return input.ToCharArray().ToString();}'}
+for(const [status,pattern] of [[504,/timed out/],[429,/limit reached/],[503,/HTTP 503/]]){
+ globalThis.fetch=async()=>new Response('',{status})
+ const response=await api('judge',reverseTrial)
+ assert.match(response.error,pattern)
+ assert.match(response.error,/indices/)
+}
+globalThis.fetch=async()=>Response.json({status:'1',signal:'Killed'})
+assert.match((await api('judge',reverseTrial)).data.feedback.hint,/indices/)
+globalThis.fetch=nativeFetch
+runInNewContext(readFileSync('src/challenges.js','utf8')+readFileSync('src/feedback.js','utf8')+`
+assert.match(feedbackFor(6,'return ch.ToString();',{results:[{ok:false,actual:'System.Char[]'}]}).hint,/constructor/)
+`,{assert})
+console.log('PASS • timeout, throttle, service and reverse string hints')
