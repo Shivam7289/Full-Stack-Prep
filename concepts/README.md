@@ -198,3 +198,31 @@ Console.WriteLine(counts.TryGetValue('X', out int value)); // False
 ```
 
 Add throws for an existing key. Indexer assignment inserts or replaces a value. Reading a missing key with the indexer throws. Trace the last two letters of BANANA and verify that the final counts sum to six.
+
+## Week 1 · Day 4 · Methods and passing arguments
+
+A parameter is declared in a method signature. An argument is the expression supplied by the caller. A void method returns no value, though it can still change a shared object. Static methods belong to the type. Instance methods run on a particular object.
+
+Run this example in a console project with `dotnet run`. Expect 10 and 100 on separate lines.
+
+```csharp
+using System;
+
+class Demo
+{
+    public static void UpdateNumber(int number) { number = 100; }
+    public static void UpdateArray(int[] numbers) { numbers[0] = 100; }
+
+    public static void Main()
+    {
+        int x = 10;
+        int[] arr = { 10, 20, 30 };
+        UpdateNumber(x);
+        UpdateArray(arr);
+        Console.WriteLine(x);
+        Console.WriteLine(arr[0]);
+    }
+}
+```
+
+C# passes both arguments by value here. The integer parameter gets a copy of 10. The array parameter gets a copy of the reference, so both references lead to the same array. Try replacing the array parameter locally with a new array before changing its first element. Predict what the caller will see.
