@@ -7,3 +7,9 @@ Ignore null and blank IDs. Ignore outer whitespace and letter case when comparin
 3. Extract a normalization method and keep the counting logic separate. Verify that padded duplicates, blank-only input, empty input and IDs with internal spaces behave as required.
 
 Run the starter from this folder with `dotnet run` using the .NET 10 SDK. Keep the original starter for comparison.
+
+## First diagnosis · Breakpoint plan
+
+The first hypothesis focused on OrdinalIgnoreCase. Test it against the requirement to ignore casing. Compare the padded pair (" D7 ", "d7") with the unpadded pair ("B2", "b2").
+
+At the proposed breakpoint on `seen.Add(id)`, inspect `id` in quotes, `id.Length` and `id.Trim().Length`. Step over the line and check `seen.Count`. Report the expected and actual integer counts separately. No debugger observations or fix have been recorded yet.
