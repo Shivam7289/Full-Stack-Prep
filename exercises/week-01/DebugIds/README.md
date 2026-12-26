@@ -13,3 +13,11 @@ Run the starter from this folder with `dotnet run` using the .NET 10 SDK. Keep t
 The first hypothesis focused on OrdinalIgnoreCase. Test it against the requirement to ignore casing. Compare the padded pair (" D7 ", "d7") with the unpadded pair ("B2", "b2").
 
 At the proposed breakpoint on `seen.Add(id)`, inspect `id` in quotes, `id.Length` and `id.Trim().Length`. Step over the line and check `seen.Count`. Report the expected and actual integer counts separately. No debugger observations or fix have been recorded yet.
+
+## Revised diagnosis · Manual trace
+
+Expected count 2, predicted starter result 3. Strings are immutable. The starter discards the result of Trim, so the set receives " D7 " and "d7" as distinct entries. The comparer still groups "B2" and "b2".
+
+The proposed fix stores the trimmed value in a separate local variable before insertion. An ordinary foreach iteration variable cannot be reassigned (CS1656). The local preserves the input array.
+
+Next, extract a NormalizeId helper. Check a padded ID, a blank entry and an ID with an internal space. Verify the first two insertions with a breakpoint before marking the exercise complete.
