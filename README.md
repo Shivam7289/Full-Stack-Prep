@@ -8,6 +8,7 @@ A 28-week learning program in C#, ASP.NET Core, PostgreSQL, TypeScript and React
 - [First exercise](exercises/week-01/IdCheck/README.md) includes a C# harness and five example cases.
 - [Day 2 · Count valid IDs](exercises/week-01/CountValid/README.md) covers tracing a loop and counting repeated entries.
 - [Day 3 · Strings and character arrays](exercises/week-01/StringPractice/README.md) covers reversal and character frequencies.
+- [Day 4 · Debug a unique document counter](exercises/week-01/DebugIds/README.md) covers breakpoints and method extraction.
 - [Concept notes](concepts/README.md) collect definitions, examples, trade-offs and mistakes.
 - [Document review queue](projects/document-review/README.md) is the main portfolio project.
 - [Stride](projects/stride/README.md) is a reference implementation of the study journal and C# practice workspace, separate from the learner's work.
