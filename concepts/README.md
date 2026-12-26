@@ -226,3 +226,24 @@ class Demo
 ```
 
 C# passes both arguments by value here. The integer parameter gets a copy of 10. The array parameter gets a copy of the reference, so both references lead to the same array. Try replacing the array parameter locally with a new array before changing its first element. Predict what the caller will see.
+
+## Week 1 · Day 4 · Trace an array reassignment
+
+Predict the output before using `dotnet run` in a C# console project. Draw a separate arrow for each variable. An element assignment follows the current arrow. Reassigning the parameter changes only its own arrow.
+
+```csharp
+using System;
+
+static void Update(int[] numbers)
+{
+    numbers[0] = 50;
+    numbers = new int[] { 100, 200, 300 };
+    numbers[0] = 999;
+}
+
+int[] arr = { 10, 20, 30 };
+Update(arr);
+Console.WriteLine(arr[0]);
+```
+
+Repeat with both element assignments removed. Which array does the caller inspect each time?
