@@ -272,3 +272,11 @@ Console.WriteLine(original[0]);
 ```
 
 An out parameter must be assigned before normal return. An in parameter gives read-only access to the parameter, but a mutable object it references can still change.
+
+## Week 1 · Day 4 · Parameter modifier checks
+
+- With ref, trace the expression exactly. Multiplying by two doubles the current value.
+- With out, check every normal exit for an assignment to the parameter. Console output alone cannot satisfy this requirement.
+- With in, distinguish assigning to the parameter from changing an element in the array it references.
+
+For the preceding Replace example, the caller's arr points to the new array containing 999 at index zero. The original variable still points to the first array, whose first element became 50 before reassignment.
