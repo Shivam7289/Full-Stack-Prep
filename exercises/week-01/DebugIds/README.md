@@ -21,3 +21,9 @@ Expected count 2, predicted starter result 3. Strings are immutable. The starter
 The proposed fix stores the trimmed value in a separate local variable before insertion. An ordinary foreach iteration variable cannot be reassigned (CS1656). The local preserves the input array.
 
 Next, extract a NormalizeId helper. Check a padded ID, a blank entry and an ID with an internal space. Verify the first two insertions with a breakpoint before marking the exercise complete.
+
+## Reviewed implementation
+
+[Four original submissions](attempts.md) are separate from the [reviewed solution and regression checks](Reviewed.cs). Run `dotnet run --property:StartupObject=Reviewed` with .NET 10. The default entry point remains the buggy starter.
+
+All ten original cases and an extra test with the valid ID "skip" passed on Mono with the nullable directive removed. Each check also verifies the array is unchanged. The helper uses null for absent IDs. The set handles casing and duplicates. For bounded ID lengths the expected time is O(n) and the set uses O(k) space for k distinct valid IDs.
