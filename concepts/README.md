@@ -280,3 +280,25 @@ An out parameter must be assigned before normal return. An in parameter gives re
 - With in, distinguish assigning to the parameter from changing an element in the array it references.
 
 For the preceding Replace example, the caller's arr points to the new array containing 999 at index zero. The original variable still points to the first array, whose first element became 50 before reassignment.
+
+## Week 1 · Day 4 · A read-only parameter and a mutable list
+
+An in parameter prevents reassignment of the parameter. The caller can still observe changes to the list. Add appends an item. The LINQ extension Sum reads the values to compute a total.
+
+Run this in a C# console project with `dotnet run`. Expect 30 and then 35.
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+static void AppendItem(in List<int> items)
+{
+    items.Add(5);
+}
+
+var items = new List<int> { 10, 20 };
+Console.WriteLine(items.Sum());
+AppendItem(in items);
+Console.WriteLine(items.Sum());
+```

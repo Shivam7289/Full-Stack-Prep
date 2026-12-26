@@ -89,18 +89,19 @@ for(problem=0;problem<challenges.length;problem++){
  assert.ok(buildProgram(challenges[problem],starter(challenges[problem]),challenges[problem].tests).includes('public static void Main()'))
 }
 `,{...sandbox,document:doc,testData:await view()})
-console.log('PASS • consent, case results, draft vs submission, score deduplication, 8 editors')
+console.log('PASS • consent, case results, draft vs submission, score deduplication, 9 editors')
 runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
 data=testData;stats();render()
 assert.equal(tab,5)
 assert.equal(problem,6)
 assert.equal(practiceOrder[2],6)
 assert.equal(practiceOrder[3],7)
-assert.equal(practiceOrder[4],2)
+assert.equal(practiceOrder[4],8)
+assert.equal(practiceOrder[5],2)
 assert.equal(challenges[2].task,8)
 assert.equal(practiceStats().score,10)
 assert.ok(root.innerHTML.includes('3. Reverse a string'))
-assert.ok(root.innerHTML.includes('10 / 100'))
+assert.ok(root.innerHTML.includes('10 / 110'))
 const reverse=challenges[problem]
 assert.ok(starter(reverse).includes('string ReverseString(string input)'))
 assert.equal(reverse.tests.length,10)
@@ -197,3 +198,17 @@ for(const [s,expected] of frequency.tests){
 }
 `,{...sandbox,document:doc,testData:await view(),window:{addEventListener(){},location:{hash:'#practice/character-frequencies'}}})
 console.log('PASS • frequency link, examples, all ten dictionary fixtures')
+runInNewContext(client.replace(/load\(true\)\s*$/,'')+`
+data=testData;stats();render()
+assert.equal(problem,8)
+assert.ok(root.innerHTML.includes('5. Debug unique IDs'))
+const challenge=challenges[problem]
+assert.ok(starter(challenge).includes('Before Add'))
+const code=buildProgram(challenge,starter(challenge),challenge.tests)
+assert.ok(code.includes('Check(new string[]'))
+assert.ok(code.includes('saved.SequenceEqual(ids)'))
+for(const [ids,count] of challenge.tests){
+ assert.equal(new Set(ids.map(x=>x?.trim().toLowerCase()).filter(Boolean)).size,count)
+}
+`,{...sandbox,document:doc,testData:await view(),window:{addEventListener(){},location:{hash:'#practice/debug-ids'}}})
+console.log('PASS • Day 4 link, starter, input protection and expected counts')

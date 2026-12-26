@@ -8,7 +8,8 @@ const questions=[
  ['What is the last unmatched opening bracket?','Do matching counts guarantee the right nesting order?','Are there any unmatched brackets in an empty string?','What happens if the first character closes a pair?','Are any opening brackets left after the loop?','Should consecutive complete pairs be valid?','Trace the innermost pair first.','Do the bracket types match?','Check the stack before removing the last item.'],
  ['Trace the current substring when a repeats.','Can the left edge move backwards at the second a?','What is the longest length before any characters arrive?','How long can a substring of one repeating character be?','Does the candidate have to be contiguous?','Do a, A and space count separately?','Which characters can stay when d repeats?','Check whether the earlier t is still in the active window.','Does a space count as a character?'],
  ['Trace the positions of C and E after the first swap.','What happens to the middle character?','Which indices exist in an empty string?','Does a single character need a swap?','Did one assignment overwrite a character you still needed?','Does the space survive?','Check the original casing.','Where should a leading space end up?','Can equal characters occur at different positions?','Are you visiting an already swapped pair?'],
- ['Watch the count when A reappears.','Are A, a and the space separate keys?','What object should an empty input return?','What is the first count?','Do you reset a count on each visit?','Does your code change casing?','Do spaces count too?','Do punctuation and digits survive?','Which count changes on each visit to S?','What happens when the first key returns at the end?']
+ ['Watch the count when A reappears.','Are A, a and the space separate keys?','What object should an empty input return?','What is the first count?','Do you reset a count on each visit?','Does your code change casing?','Do spaces count too?','Do punctuation and digits survive?','Which count changes on each visit to S?','What happens when the first key returns at the end?'],
+ ['Which version of the first ID reaches Add?','Are spaces inside an ID significant?','What happens with no rows?','What should the helper return for a tab?','How does the set compare letter case?','Should leading zeroes survive?','What changes when an ID has padding?','Is the result counting distinct values?','Compare one internal space with two.','Check the order of validation and trimming.']
 ]
 const reflections=[
  'How much extra memory would you need if all IDs were different?',
@@ -18,7 +19,8 @@ const reflections=[
  'Which input creates the deepest stack?',
  'Can either end of your window move backward?',
  'How much memory does your mutable copy use as the input grows?',
- 'How does the number of distinct characters affect the dictionary size?'
+ 'How does the number of distinct characters affect the dictionary size?',
+ 'Can you test the normalization method independently of counting?'
 ]
 function feedbackFor(index,source,r){
  const error=r.error||''
@@ -28,6 +30,7 @@ function feedbackFor(index,source,r){
  const locate=re=>lines.findIndex(l=>re.test(l))+1
  const fromCompiler=Number(error.match(/Editor\((\d+),/)?.[1]||0)
  if(error){
+  if(challenges[index].task===4&&/Input array changed/.test(error))return report('Input changed','Which statement writes to the caller’s array?')
   if(challenges[index].frequency&&/KeyNotFoundException|same key|duplicate key/i.test(error))return report('Check the key','Which operation works on a missing key? What changes on the second visit?')
   if(challenges[index].task===3&&!challenges[index].frequency&&/timeout|timed out|killed|cpu time/i.test(error))return report('Check loop progress','After the first swap, have both indices moved toward the middle?',locate(/while\s*\(/))
   const start=locate(/throw\s+new\s+NotImplementedException/)

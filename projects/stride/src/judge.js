@@ -24,8 +24,14 @@ public class Runner {
   string ans=value==null?"~":Convert.ToBase64String(Encoding.UTF8.GetBytes(value.ToString()));
   Console.WriteLine("\\n__case__"+index+":"+ans);
  }
+${p.task===4?` static int Check(string[] ids){
+  var saved=(string[])ids.Clone();
+  int count=Solution.CountUnique(ids);
+  if(!saved.SequenceEqual(ids)) throw new InvalidOperationException("Input array changed");
+  return count;
+ }`:''}
  public static void Main(){
-${tests.map((args,i)=>'  Print('+i+', Solution.'+name+'('+args.slice(0,-1).map(x=>literal(x,type)).join(',')+'));').join('\n')}
+${tests.map((args,i)=>'  Print('+i+', '+(p.task===4?'Check':'Solution.'+name)+'('+args.slice(0,-1).map(x=>literal(x,type)).join(',')+'));').join('\n')}
  }
 }`.replace('#nullable disable\n','')
 }

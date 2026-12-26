@@ -208,4 +208,8 @@ if(window.location?.hash==='#practice/character-frequencies'){
  problem=challenges.findIndex(p=>p.frequency)
  tab=5
 }
+if(window.location?.hash==='#practice/debug-ids'){
+ problem=challenges.findIndex(p=>p.task===4)
+ tab=5
+}
 load(true)
