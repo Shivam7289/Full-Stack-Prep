@@ -247,3 +247,28 @@ Console.WriteLine(arr[0]);
 ```
 
 Repeat with both element assignments removed. Which array does the caller inspect each time?
+
+## Week 1 · Day 4 · Passing a variable by reference
+
+The previous trace prints 50 because the first write reaches the original array. With both element writes removed, the caller sees 10. Reassigning a by-value parameter changes only the local copy of the reference.
+
+A ref parameter aliases the caller's variable. Run this example in a C# console project with `dotnet run`. Predict both values and then remove ref from both the declaration and call to compare.
+
+```csharp
+using System;
+
+static void Replace(ref int[] numbers)
+{
+    numbers[0] = 50;
+    numbers = new int[] { 100, 200, 300 };
+    numbers[0] = 999;
+}
+
+int[] arr = { 10, 20, 30 };
+int[] original = arr;
+Replace(ref arr);
+Console.WriteLine(arr[0]);
+Console.WriteLine(original[0]);
+```
+
+An out parameter must be assigned before normal return. An in parameter gives read-only access to the parameter, but a mutable object it references can still change.
